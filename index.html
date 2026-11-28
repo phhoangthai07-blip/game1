@@ -1,15 +1,16 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
-    <title>Hiệp Sĩ Bóng Đêm - Pixel Art Adventure</title>
+    <title>Pixel Knight Adventure - 2D Pixel Art Action</title>
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg-dark: #0e0c14;
+            --bg-light: #e8eef7;
             --cabinet-body: #201c2b;
             --cabinet-border: #3e3752;
             --cabinet-shadow: #09070d;
@@ -17,10 +18,25 @@
             --accent-red: #e74c3c;
             --accent-green: #2ecc71;
             --text-light: #f4f1de;
+            --text-dark: #161925;
+            --glass-bg: rgba(24, 21, 36, 0.72);
+            --glass-border: rgba(255, 255, 255, 0.16);
+            --glass-highlight: rgba(255, 255, 255, 0.08);
             --safe-top: env(safe-area-inset-top, 0px);
             --safe-bottom: env(safe-area-inset-bottom, 0px);
             --safe-left: env(safe-area-inset-left, 0px);
             --safe-right: env(safe-area-inset-right, 0px);
+        }
+
+        html[data-theme="light"] {
+            --bg-dark: #dce6f4;
+            --cabinet-body: #f4f7fc;
+            --cabinet-border: #b8c6db;
+            --cabinet-shadow: #8da1be;
+            --text-light: #161925;
+            --glass-bg: rgba(255, 255, 255, 0.72);
+            --glass-border: rgba(22, 25, 37, 0.14);
+            --glass-highlight: rgba(255, 255, 255, 0.65);
         }
 
         * {
@@ -46,9 +62,15 @@
             height: 100%;
             overflow: hidden;
             background-color: var(--bg-dark);
-            background-image: radial-gradient(circle at 50% 30%, #231e30 0%, #0a080e 100%);
+            background-image: radial-gradient(circle at 50% 25%, rgba(78, 168, 222, 0.22) 0%, transparent 55%),
+                              radial-gradient(circle at 50% 80%, rgba(157, 78, 221, 0.14) 0%, transparent 60%);
             color: var(--text-light);
             font-family: 'VT323', monospace;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        html[data-theme="light"] body {
+            background-image: radial-gradient(circle at 50% 20%, #ffffff 0%, #dbe6f5 75%);
         }
 
         body {
@@ -59,87 +81,122 @@
             padding: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
         }
 
-        /* Khung máy chơi game thích ứng mọi thiết bị */
+        /* Liquid Glass Panel utility */
+        .liquid-glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(14px) saturate(150%);
+            -webkit-backdrop-filter: blur(14px) saturate(150%);
+            border: 1.5px solid var(--glass-border);
+            box-shadow:
+                inset 0 1px 0 var(--glass-highlight),
+                0 8px 24px rgba(0, 0, 0, 0.22);
+        }
+
+        /* Adaptive Arcade / Modern Console Frame */
         .arcade-cabinet {
             position: relative;
             background: var(--cabinet-body);
-            border: 4px solid var(--cabinet-border);
-            border-radius: 18px;
-            box-shadow: 
-                0 14px 0 var(--cabinet-shadow),
-                0 22px 36px rgba(0, 0, 0, 0.75),
-                inset 0 2px 4px rgba(255, 255, 255, 0.08);
+            border: 3px solid var(--cabinet-border);
+            border-radius: 20px;
+            box-shadow:
+                0 12px 0 var(--cabinet-shadow),
+                0 22px 42px rgba(0, 0, 0, 0.45),
+                inset 0 2px 4px var(--glass-highlight);
             width: 100%;
-            max-width: 880px;
+            max-width: 920px;
             padding: 12px;
             display: flex;
             flex-direction: column;
             gap: 10px;
+            transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
         }
 
-        /* Thanh tiêu đề trên khung máy */
+        /* Top Header Bar */
         .cabinet-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
             padding: 6px 10px;
-            background: rgba(20, 17, 28, 0.92);
-            border-radius: 10px;
-            border: 2px solid #352e47;
+            border-radius: 14px;
             z-index: 25;
-            gap: 6px;
+            gap: 8px;
+            flex-wrap: wrap;
         }
 
         .game-brand {
             font-family: 'Press Start 2P', monospace;
-            font-size: clamp(9px, 2.2vw, 13px);
+            font-size: clamp(9px, 2vw, 12px);
             color: var(--accent-gold);
-            text-shadow: 2px 2px 0 #000;
-            letter-spacing: 0.5px;
+            text-shadow: 1.5px 1.5px 0 rgba(0, 0, 0, 0.65);
+            letter-spacing: 0.4px;
             white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+        }
+
+        html[data-theme="light"] .game-brand {
+            color: #b85d00;
+            text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
         }
 
         .header-controls {
             display: flex;
             gap: 6px;
+            align-items: center;
             flex-shrink: 0;
         }
 
         .retro-mini-btn {
-            background: #352f47;
+            background: var(--glass-bg);
             color: var(--text-light);
-            border: 2px solid #584e75;
-            border-radius: 8px;
-            padding: 7px 10px;
+            border: 1.5px solid var(--glass-border);
+            border-radius: 10px;
+            padding: 6px 9px;
             font-family: 'Press Start 2P', monospace;
-            font-size: clamp(8px, 1.8vw, 10px);
+            font-size: clamp(7.5px, 1.5vw, 9px);
             cursor: pointer;
-            box-shadow: 0 3px 0 #16121f;
-            transition: transform 0.05s, background 0.15s;
-            min-height: 34px;
+            box-shadow: 0 3px 0 rgba(0, 0, 0, 0.25), inset 0 1px 0 var(--glass-highlight);
+            transition: transform 0.08s cubic-bezier(0.22, 1, 0.36, 1), background 0.15s ease, border-color 0.15s ease;
+            min-height: 32px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
         }
 
         .retro-mini-btn:hover {
-            background: #463e5e;
+            border-color: var(--accent-gold);
+            transform: translateY(-1px);
         }
 
         .retro-mini-btn:active {
-            transform: translateY(3px);
-            box-shadow: 0 0 0 #16121f;
+            transform: translateY(2px) scale(0.96);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
         }
 
-        /* Khung màn hình CRT */
+        .lang-select {
+            background: var(--glass-bg);
+            color: var(--text-light);
+            border: 1.5px solid var(--glass-border);
+            border-radius: 10px;
+            padding: 5px 7px;
+            font-family: 'Press Start 2P', monospace;
+            font-size: clamp(7.5px, 1.5vw, 9px);
+            min-height: 32px;
+            cursor: pointer;
+            outline: none;
+            box-shadow: 0 3px 0 rgba(0, 0, 0, 0.22);
+        }
+
+        .lang-select option {
+            background: #1b1726;
+            color: #f4f1de;
+        }
+
+        /* Screen Bezel */
         .screen-bezel {
             position: relative;
             background: #0d0b11;
-            border: 4px solid #16131f;
-            border-radius: 12px;
-            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.9);
+            border: 3px solid var(--cabinet-border);
+            border-radius: 14px;
+            box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.75);
             overflow: hidden;
             aspect-ratio: 16 / 9;
             width: 100%;
@@ -155,25 +212,116 @@
             image-rendering: crisp-edges;
         }
 
-        /* Hiệu ứng quét dòng CRT nhẹ */
+        /* Subtle CRT scanline overlay */
         .crt-scanlines {
             position: absolute;
             inset: 0;
             background: linear-gradient(
-                rgba(18, 16, 16, 0) 50%, 
-                rgba(0, 0, 0, 0.16) 50%
+                rgba(18, 16, 16, 0) 50%,
+                rgba(0, 0, 0, 0.14) 50%
             );
             background-size: 100% 4px;
             pointer-events: none;
             z-index: 5;
         }
 
-        /* Màn hình phủ UI (Start, Pause, Game Over, Victory) */
+        /* Non-intrusive Top-Screen Toast Notification */
+        .toast-banner {
+            position: absolute;
+            top: 52px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-16px);
+            max-width: min(90%, 440px);
+            padding: 8px 14px;
+            border-radius: 12px;
+            font-family: 'Press Start 2P', monospace;
+            font-size: clamp(8px, 1.7vw, 10px);
+            line-height: 1.45;
+            color: #fff;
+            background: rgba(25, 22, 38, 0.86);
+            border: 1.5px solid rgba(255, 220, 120, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+            z-index: 28;
+            opacity: 0;
+            pointer-events: none;
+            text-align: center;
+            transition: opacity 0.22s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .toast-banner.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Compact Weapon Inventory Strip inside Screen */
+        .weapon-dock {
+            position: absolute;
+            bottom: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 8px;
+            border-radius: 12px;
+            background: rgba(18, 15, 28, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 15;
+            max-width: 96%;
+            overflow-x: auto;
+        }
+
+        .weapon-dock.hidden {
+            display: none;
+        }
+
+        .weapon-slot {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 8px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.06);
+            color: #d6d2e8;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 7px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: transform 0.1s cubic-bezier(0.22, 1, 0.36, 1), background 0.15s ease, border-color 0.15s ease;
+        }
+
+        .weapon-slot:active {
+            transform: scale(0.93);
+        }
+
+        .weapon-slot.equipped {
+            background: rgba(245, 176, 65, 0.24);
+            border-color: #ffd166;
+            color: #fff3b0;
+            box-shadow: 0 0 10px rgba(245, 176, 65, 0.35);
+            transform: translateY(-1px);
+        }
+
+        .weapon-swatch {
+            width: 8px;
+            height: 8px;
+            border-radius: 2px;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+
+        /* Overlay Screens (Start, Pause, Game Over, Victory) */
         .overlay-screen {
             position: absolute;
             inset: 0;
-            background: rgba(12, 10, 18, 0.88);
-            backdrop-filter: blur(3px);
+            background: rgba(14, 12, 22, 0.82);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -181,7 +329,7 @@
             text-align: center;
             padding: 16px;
             z-index: 30;
-            transition: opacity 0.2s;
+            transition: opacity 0.2s ease;
         }
 
         .overlay-screen.hidden {
@@ -190,87 +338,117 @@
 
         .overlay-title {
             font-family: 'Press Start 2P', monospace;
-            font-size: clamp(16px, 3.8vw, 30px);
+            font-size: clamp(14px, 3.4vw, 26px);
             color: var(--accent-gold);
-            text-shadow: 3px 3px 0 #7e2e14, -2px -2px 0 #000;
-            margin-bottom: 12px;
+            text-shadow: 3px 3px 0 rgba(126, 46, 20, 0.85), -1px -1px 0 #000;
+            margin-bottom: 10px;
             line-height: 1.45;
         }
 
         .overlay-title.danger {
             color: #ff595e;
-            text-shadow: 3px 3px 0 #590d16;
+            text-shadow: 3px 3px 0 rgba(89, 13, 22, 0.85);
         }
 
         .overlay-title.victory {
             color: #52b788;
-            text-shadow: 3px 3px 0 #1b4332;
+            text-shadow: 3px 3px 0 rgba(27, 67, 50, 0.85);
         }
 
         .overlay-subtitle {
-            font-size: clamp(17px, 2.8vw, 23px);
-            color: #e0dcf0;
-            max-width: 560px;
-            margin-bottom: 18px;
+            font-size: clamp(16px, 2.5vw, 21px);
+            color: #ece8fa;
+            max-width: 580px;
+            margin-bottom: 14px;
             line-height: 1.3;
         }
 
+        .stage-picker {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            justify-content: center;
+            max-width: 600px;
+            margin-bottom: 14px;
+        }
+
+        .stage-chip {
+            padding: 6px 9px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.08);
+            color: #e4e0f5;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 7.5px;
+            cursor: pointer;
+            transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+        }
+
+        .stage-chip:hover, .stage-chip.selected {
+            border-color: #ffd166;
+            background: rgba(245, 176, 65, 0.28);
+            color: #fff;
+            transform: translateY(-1px);
+        }
+
         .stats-box {
-            background: rgba(37, 33, 49, 0.92);
-            border: 2px solid #5a5078;
-            border-radius: 10px;
-            padding: 10px 20px;
-            margin-bottom: 18px;
-            font-size: clamp(17px, 2.6vw, 22px);
+            background: rgba(37, 33, 49, 0.82);
+            border: 1.5px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 9px 18px;
+            margin-bottom: 16px;
+            font-size: clamp(16px, 2.4vw, 21px);
             color: #ffd166;
+            backdrop-filter: blur(8px);
         }
 
         .btn-group {
             display: flex;
             flex-wrap: wrap;
-            gap: 12px;
+            gap: 10px;
             justify-content: center;
         }
 
         .pixel-btn {
             font-family: 'Press Start 2P', monospace;
-            font-size: clamp(11px, 2vw, 14px);
-            padding: 16px 24px;
-            min-height: 52px;
-            border: 3px solid #fff3b0;
+            font-size: clamp(10px, 1.85vw, 13px);
+            padding: 14px 20px;
+            min-height: 48px;
+            border: 2px solid rgba(255, 243, 176, 0.85);
             border-radius: 12px;
             background: linear-gradient(180deg, #f77f00 0%, #d62828 100%);
             color: #fff;
-            text-shadow: 2px 2px 0 #000;
+            text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.75);
             cursor: pointer;
-            box-shadow: 0 5px 0 #6a040f, 0 8px 14px rgba(0, 0, 0, 0.5);
-            transition: transform 0.08s, filter 0.15s;
+            box-shadow: 0 5px 0 #6a040f, 0 8px 16px rgba(0, 0, 0, 0.45);
+            transition: transform 0.1s cubic-bezier(0.22, 1, 0.36, 1), filter 0.15s ease;
         }
 
         .pixel-btn:hover {
-            filter: brightness(1.12);
+            filter: brightness(1.1);
+            transform: translateY(-1px);
         }
 
         .pixel-btn:active {
-            transform: translateY(4px);
-            box-shadow: 0 1px 0 #6a040f;
+            transform: translateY(3px) scale(0.97);
+            box-shadow: 0 2px 0 #6a040f;
         }
 
         .pixel-btn.secondary {
             background: linear-gradient(180deg, #4ea8de 0%, #3a0ca3 100%);
-            border-color: #caf0f8;
+            border-color: rgba(202, 240, 248, 0.85);
             box-shadow: 0 5px 0 #240046;
         }
 
         .pixel-btn.secondary:active {
-            box-shadow: 0 1px 0 #240046;
+            box-shadow: 0 2px 0 #240046;
         }
 
         /* =================================================================
-           TAY CẦM CẢM ỨNG ĐA ĐIỂM (MULTI-TOUCH VIRTUAL GAMEPAD)
+           MULTI-TOUCH VIRTUAL GAMEPAD
            ================================================================= */
         .touch-controls {
-            display: flex;
+            display: none;
             justify-content: space-between;
             align-items: center;
             padding: 4px 8px;
@@ -278,7 +456,6 @@
             z-index: 20;
         }
 
-        /* Khu vực D-Pad trượt ngón tay trái/phải */
         .dpad-zone {
             position: relative;
             display: flex;
@@ -286,10 +463,11 @@
             gap: 14px;
             padding: 6px;
             border-radius: 44px;
-            background: rgba(255, 255, 255, 0.03);
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
         }
 
-        /* Khu vực cụm nút hành động ATK & JMP lệch góc chuẩn tay cầm */
         .action-cluster {
             position: relative;
             width: 164px;
@@ -303,8 +481,8 @@
             width: 68px;
             height: 68px;
             border-radius: 50%;
-            background: radial-gradient(circle at 35% 35%, rgba(82, 74, 105, 0.72), rgba(32, 27, 46, 0.72));
-            border: 3px solid rgba(154, 140, 194, 0.65);
+            background: radial-gradient(circle at 35% 35%, rgba(92, 82, 120, 0.78), rgba(32, 27, 46, 0.78));
+            border: 2.5px solid rgba(175, 160, 220, 0.65);
             color: #f4f1de;
             font-family: 'Press Start 2P', monospace;
             font-size: 16px;
@@ -313,120 +491,111 @@
             align-items: center;
             justify-content: center;
             gap: 3px;
-            box-shadow: 0 5px 0 rgba(14, 11, 22, 0.8), 0 8px 16px rgba(0, 0, 0, 0.45);
+            box-shadow: 0 5px 0 rgba(14, 11, 22, 0.75), 0 8px 16px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
             cursor: pointer;
-            transition: transform 0.04s, box-shadow 0.04s, border-color 0.08s, background 0.08s;
-            backdrop-filter: blur(2px);
+            transition: transform 0.06s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.06s ease, border-color 0.08s ease;
+            backdrop-filter: blur(8px);
         }
 
         .touch-btn .btn-sub {
-            font-size: 8px;
-            opacity: 0.85;
-            letter-spacing: 0.5px;
+            font-size: 7.5px;
+            opacity: 0.9;
+            letter-spacing: 0.4px;
         }
 
         .touch-btn.active {
-            transform: translateY(4px) scale(0.95);
-            box-shadow: 0 1px 0 rgba(14, 11, 22, 0.9), 0 0 16px rgba(255, 225, 130, 0.65);
+            transform: translateY(4px) scale(0.93);
+            box-shadow: 0 1px 0 rgba(14, 11, 22, 0.9), 0 0 18px rgba(255, 225, 130, 0.75);
             border-color: #ffd166;
-            background: radial-gradient(circle at 35% 35%, rgba(125, 112, 161, 0.92), rgba(55, 46, 79, 0.92));
         }
 
-        /* Nút Chém kiếm (ATK) đặt thấp bên phải thuận ngón cái nhất */
         .touch-btn.btn-attack {
             position: absolute;
             right: 4px;
             bottom: 4px;
             width: 74px;
             height: 74px;
-            background: radial-gradient(circle at 35% 35%, rgba(230, 57, 70, 0.75), rgba(140, 24, 34, 0.75));
-            border-color: rgba(255, 179, 193, 0.75);
+            background: radial-gradient(circle at 35% 35%, rgba(235, 65, 78, 0.8), rgba(140, 24, 34, 0.8));
+            border-color: rgba(255, 185, 198, 0.75);
             font-size: 13px;
         }
 
-        .touch-btn.btn-attack.active {
-            background: radial-gradient(circle at 35% 35%, rgba(255, 89, 102, 0.95), rgba(180, 30, 42, 0.95));
-            border-color: #fff;
-            box-shadow: 0 1px 0 #4a0a10, 0 0 18px rgba(255, 90, 105, 0.85);
-        }
-
-        /* Nút Nhảy (JMP) đặt chếch lên bên trái của ATK để dễ combo nhảy-chém */
         .touch-btn.btn-jump {
             position: absolute;
             left: 6px;
             top: 4px;
             width: 68px;
             height: 68px;
-            background: radial-gradient(circle at 35% 35%, rgba(56, 176, 0, 0.75), rgba(0, 100, 0, 0.75));
-            border-color: rgba(158, 240, 26, 0.75);
+            background: radial-gradient(circle at 35% 35%, rgba(62, 185, 10, 0.8), rgba(10, 105, 12, 0.8));
+            border-color: rgba(165, 245, 35, 0.75);
             font-size: 12px;
         }
 
-        .touch-btn.btn-jump.active {
-            background: radial-gradient(circle at 35% 35%, rgba(90, 210, 20, 0.95), rgba(15, 135, 15, 0.95));
-            border-color: #fff;
-            box-shadow: 0 1px 0 #003800, 0 0 18px rgba(158, 240, 26, 0.85);
-        }
-
-        /* Bảng hướng dẫn phím bấm (chỉ hiện trên màn hình lớn Desktop) */
+        /* Desktop Controls Guide */
         .controls-guide {
-            background: #1a1724;
-            border: 2px solid #322c42;
-            border-radius: 10px;
+            border-radius: 12px;
             padding: 8px 14px;
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 10px 20px;
-            font-size: 17px;
-            color: #b8b2cc;
+            gap: 8px 18px;
+            font-size: 16px;
+            color: var(--text-light);
+            opacity: 0.92;
         }
 
         .key-badge {
             display: inline-block;
-            background: #2f2a40;
-            border: 1px solid #595075;
-            border-bottom-width: 3px;
-            border-radius: 4px;
+            background: rgba(245, 176, 65, 0.18);
+            border: 1px solid var(--glass-border);
+            border-bottom-width: 2.5px;
+            border-radius: 5px;
             padding: 1px 6px;
             font-family: 'Press Start 2P', monospace;
-            font-size: 10px;
+            font-size: 9px;
             color: var(--accent-gold);
-            margin-right: 4px;
+            margin-right: 3px;
         }
 
-        /* Banner gợi ý xoay ngang khi cầm dọc điện thoại */
+        html[data-theme="light"] .key-badge {
+            color: #9e4700;
+            background: rgba(245, 176, 65, 0.25);
+        }
+
+        /* Rotate Portrait Hint */
         .rotate-hint {
             display: none;
             align-items: center;
             justify-content: space-between;
             gap: 8px;
-            background: linear-gradient(90deg, rgba(245, 176, 65, 0.18), rgba(231, 76, 60, 0.18));
-            border: 1px solid rgba(245, 176, 65, 0.45);
-            border-radius: 8px;
+            background: linear-gradient(90deg, rgba(245, 176, 65, 0.22), rgba(78, 168, 222, 0.22));
+            border: 1px solid rgba(245, 176, 65, 0.5);
+            border-radius: 10px;
             padding: 6px 10px;
-            font-size: 16px;
-            color: #ffd166;
+            font-size: 15px;
+            color: var(--text-light);
+            backdrop-filter: blur(8px);
         }
 
         .rotate-hint button {
-            background: rgba(245, 176, 65, 0.25);
+            background: rgba(245, 176, 65, 0.3);
             border: 1px solid #f5b041;
-            color: #fff;
+            color: var(--text-light);
             border-radius: 6px;
             padding: 3px 8px;
             font-family: 'Press Start 2P', monospace;
-            font-size: 8px;
+            font-size: 7.5px;
             cursor: pointer;
         }
 
-        /* =================================================================
-           CHẾ ĐỘ MOBILE / TABLET (TỐI ƯU 100DVW x 100DVH & PORTRAIT/LANDSCAPE)
-           ================================================================= */
+        /* Mobile / Tablet Adaptive Layout */
         @media (max-width: 920px), (hover: none) and (pointer: coarse) {
             body {
                 padding: 0;
-                background: #0b0910;
+            }
+
+            .touch-controls {
+                display: flex;
             }
 
             .controls-guide {
@@ -441,11 +610,9 @@
                 border-radius: 0;
                 box-shadow: none;
                 padding: calc(var(--safe-top) + 4px) calc(var(--safe-right) + 6px) calc(var(--safe-bottom) + 6px) calc(var(--safe-left) + 6px);
-                background: #0d0b12;
                 justify-content: space-between;
             }
 
-            /* Màn hình DỌC (Portrait): Nửa trên là game, nửa dưới là tay cầm rộng rãi */
             @media (orientation: portrait) {
                 .arcade-cabinet {
                     justify-content: flex-start;
@@ -463,43 +630,52 @@
                     border-width: 2px;
                 }
 
+                .weapon-dock {
+                    bottom: 5px;
+                    padding: 3px 6px;
+                }
+
+                .weapon-slot {
+                    padding: 3px 6px;
+                    font-size: 6.5px;
+                }
+
                 .touch-controls {
                     flex: 1;
                     width: 100%;
                     padding: 8px 10px;
                     align-items: center;
-                    background: radial-gradient(circle at 50% 50%, #1a1626 0%, #0d0b12 100%);
-                    border-radius: 14px;
-                    border: 2px solid #262036;
+                    background: var(--glass-bg);
+                    border-radius: 16px;
+                    border: 1.5px solid var(--glass-border);
+                    backdrop-filter: blur(12px);
                 }
 
                 .dpad-zone {
-                    gap: 16px;
+                    gap: 14px;
                 }
 
                 .touch-btn {
-                    width: 72px;
-                    height: 72px;
-                    opacity: 0.92;
+                    width: 70px;
+                    height: 70px;
                 }
 
                 .action-cluster {
-                    width: 172px;
-                    height: 124px;
+                    width: 170px;
+                    height: 122px;
                 }
 
                 .touch-btn.btn-attack {
-                    width: 78px;
-                    height: 78px;
+                    width: 76px;
+                    height: 76px;
                 }
 
                 .touch-btn.btn-jump {
-                    width: 72px;
-                    height: 72px;
+                    width: 70px;
+                    height: 70px;
                 }
             }
 
-            /* Màn hình NGANG (Landscape): Full 100dvw x 100dvh, tay cầm bán trong suốt đè gọn 2 góc dưới */
             @media (orientation: landscape) {
                 .arcade-cabinet {
                     padding: 0;
@@ -511,21 +687,22 @@
                     top: calc(var(--safe-top) + 6px);
                     right: calc(var(--safe-right) + 8px);
                     left: auto;
-                    background: rgba(15, 12, 22, 0.55);
-                    border: 1px solid rgba(255, 255, 255, 0.15);
+                    background: rgba(18, 15, 28, 0.65);
+                    border: 1px solid rgba(255, 255, 255, 0.18);
                     padding: 3px 6px;
-                    backdrop-filter: blur(2px);
+                    backdrop-filter: blur(10px);
                 }
 
                 .game-brand {
                     display: none;
                 }
 
-                .retro-mini-btn {
-                    padding: 5px 8px;
-                    min-height: 28px;
-                    font-size: 8px;
-                    opacity: 0.85;
+                .retro-mini-btn, .lang-select {
+                    padding: 4px 7px;
+                    min-height: 26px;
+                    font-size: 7.5px;
+                    color: #f4f1de;
+                    background: rgba(30, 26, 46, 0.72);
                 }
 
                 .screen-bezel {
@@ -540,10 +717,13 @@
                     background: #09070d;
                 }
 
-                /* Giữ đúng tỷ lệ pixel 16:9 sắc nét không méo hình trong khung full màn hình */
                 canvas {
                     width: min(100dvw, calc(100dvh * 16 / 9));
                     height: min(100dvh, calc(100dvw * 9 / 16));
+                }
+
+                .weapon-dock {
+                    bottom: calc(var(--safe-bottom) + 12px);
                 }
 
                 .touch-controls {
@@ -560,11 +740,11 @@
                 }
 
                 .touch-btn {
-                    opacity: 0.65;
+                    opacity: 0.68;
                 }
 
                 .touch-btn.active {
-                    opacity: 0.95;
+                    opacity: 0.96;
                 }
             }
         }
@@ -573,120 +753,370 @@
 <body>
 
     <div class="arcade-cabinet" id="arcadeCabinet">
-        <!-- Thanh tiêu đề máy Arcade / Góc điều khiển nhanh -->
-        <div class="cabinet-header">
-            <div class="game-brand">⚔️ HIỆP SĨ BÓNG ĐÊM</div>
+        <!-- Top Header Bar -->
+        <div class="cabinet-header liquid-glass">
+            <div class="game-brand" data-i18n="brand">⚔️ PIXEL KNIGHT ADVENTURE</div>
             <div class="header-controls">
-                <button id="btnFullscreen" class="retro-mini-btn" title="Toàn màn hình">⛶ FULL</button>
-                <button id="btnAudio" class="retro-mini-btn" title="Bật/Tắt âm thanh">🔊 ÂM</button>
-                <button id="btnPause" class="retro-mini-btn" title="Tạm dừng">⏸ DỪNG</button>
+                <select id="langSelect" class="lang-select" aria-label="Language">
+                    <option value="en" selected>🇬🇧 EN</option>
+                    <option value="vi">🇻🇳 VI</option>
+                    <option value="de">🇩🇪 DE</option>
+                </select>
+                <button id="btnTheme" class="retro-mini-btn" type="button" title="Toggle Theme">☀️ LIGHT</button>
+                <button id="btnFullscreen" class="retro-mini-btn" type="button" title="Fullscreen">⛶ FULL</button>
+                <button id="btnAudio" class="retro-mini-btn" type="button" title="Toggle Audio">🔊 SFX</button>
+                <button id="btnPause" class="retro-mini-btn" type="button" title="Pause">⏸ PAUSE</button>
             </div>
         </div>
 
-        <!-- Gợi ý xoay ngang màn hình khi ở chế độ dọc -->
+        <!-- Portrait Rotation Hint -->
         <div id="rotateHint" class="rotate-hint">
-            <span>📱 Xoay ngang điện thoại để có tầm nhìn rộng nhất!</span>
-            <button id="btnDismissRotate" type="button">ĐÃ HIỂU</button>
+            <span data-i18n="rotateHint">📱 Rotate your phone landscape for a wider view!</span>
+            <button id="btnDismissRotate" type="button" data-i18n="gotIt">GOT IT</button>
         </div>
 
-        <!-- Khung màn hình chính -->
+        <!-- Main Screen Bezel -->
         <div class="screen-bezel">
             <canvas id="gameCanvas"></canvas>
             <div class="crt-scanlines"></div>
 
-            <!-- Màn hình Bắt đầu -->
+            <!-- Non-intrusive Top Toast -->
+            <div id="toastBanner" class="toast-banner" role="status" aria-live="polite"></div>
+
+            <!-- Equippable Weapons Bar -->
+            <div id="weaponDock" class="weapon-dock hidden" aria-label="Weapons"></div>
+
+            <!-- Start Screen -->
             <div id="startScreen" class="overlay-screen">
-                <h1 class="overlay-title">HIỆP SĨ BÓNG ĐÊM</h1>
-                <p class="overlay-subtitle">
-                    Vượt qua 3 vùng đất nguy hiểm, thu thập kho báu và đánh bại Chúa Tể Hắc Ám để giải cứu vương quốc!
+                <h1 class="overlay-title" data-i18n="gameTitle">PIXEL KNIGHT ADVENTURE</h1>
+                <p class="overlay-subtitle" data-i18n="gameSubtitle">
+                    Conquer 6 escalating realms, defeat bosses &amp; elite bots to claim rare weapons, and banish the Shadow Overlord!
                 </p>
+                <div id="stagePicker" class="stage-picker"></div>
                 <div class="btn-group">
-                    <button id="btnStart" class="pixel-btn">▶ BẮT ĐẦU PHIÊU LƯU</button>
+                    <button id="btnStart" class="pixel-btn" type="button" data-i18n="startAdventure">▶ START ADVENTURE</button>
                 </div>
             </div>
 
-            <!-- Màn hình Tạm dừng -->
+            <!-- Pause Screen -->
             <div id="pauseScreen" class="overlay-screen hidden">
-                <h2 class="overlay-title">TẠM DỪNG</h2>
-                <p class="overlay-subtitle">Hiệp sĩ đang nghỉ ngơi bên đống lửa trại...</p>
+                <h2 class="overlay-title" data-i18n="pausedTitle">GAME PAUSED</h2>
+                <p class="overlay-subtitle" data-i18n="pausedSubtitle">Your knight rests beside the glowing campfire...</p>
                 <div class="btn-group">
-                    <button id="btnResume" class="pixel-btn">▶ TIẾP TỤC</button>
-                    <button id="btnRestartFromPause" class="pixel-btn secondary">↻ CHƠI LẠI</button>
+                    <button id="btnResume" class="pixel-btn" type="button" data-i18n="resume">▶ RESUME</button>
+                    <button id="btnRestartFromPause" class="pixel-btn secondary" type="button" data-i18n="restart">↻ RESTART</button>
                 </div>
             </div>
 
-            <!-- Màn hình Thua cuộc -->
+            <!-- Game Over Screen -->
             <div id="gameOverScreen" class="overlay-screen hidden">
-                <h2 class="overlay-title danger">BẠN ĐÃ GỤC NGÃ</h2>
-                <div id="gameOverStats" class="stats-box">Điểm số: 0 | Xu: 0</div>
+                <h2 class="overlay-title danger" data-i18n="gameOverTitle">YOU HAVE FALLEN</h2>
+                <div id="gameOverStats" class="stats-box">Score: 0 | Coins: 0</div>
                 <div class="btn-group">
-                    <button id="btnRetryLevel" class="pixel-btn">↻ CHƠI LẠI MÀN NÀY</button>
-                    <button id="btnRestartFull" class="pixel-btn secondary">🏠 VỀ MÀN 1</button>
+                    <button id="btnRetryLevel" class="pixel-btn" type="button" data-i18n="retryStage">↻ RETRY STAGE</button>
+                    <button id="btnRestartFull" class="pixel-btn secondary" type="button" data-i18n="backToStage1">🏠 STAGE 1</button>
                 </div>
             </div>
 
-            <!-- Màn hình Chiến thắng -->
+            <!-- Victory Screen -->
             <div id="victoryScreen" class="overlay-screen hidden">
-                <h2 class="overlay-title victory">CHIẾN THẮNG VĨ ĐẠI!</h2>
-                <p class="overlay-subtitle">Chúa Tể Hắc Ám đã bị tiêu diệt! Hòa bình đã trở lại với vương quốc.</p>
-                <div id="victoryStats" class="stats-box">Tổng điểm: 0 | Xu: 0</div>
+                <h2 class="overlay-title victory" data-i18n="victoryTitle">GRAND VICTORY!</h2>
+                <p class="overlay-subtitle" data-i18n="victorySubtitle">The Shadow Overlord is vanquished! Peace returns to all 6 realms.</p>
+                <div id="victoryStats" class="stats-box">Total Score: 0 | Total Coins: 0</div>
                 <div class="btn-group">
-                    <button id="btnPlayAgain" class="pixel-btn">⚔️ CHƠI LẠI TỪ ĐẦU</button>
+                    <button id="btnPlayAgain" class="pixel-btn" type="button" data-i18n="playAgain">⚔️ PLAY AGAIN</button>
                 </div>
             </div>
         </div>
 
-        <!-- Tay cầm cảm ứng đa điểm (Multi-touch Virtual Gamepad) -->
+        <!-- Multi-touch Virtual Gamepad -->
         <div class="touch-controls" id="touchControls">
-            <!-- D-Pad trượt ngón tay trái / phải mượt mà -->
             <div class="dpad-zone" id="dpadZone">
-                <button id="touchLeft" class="touch-btn" type="button" aria-label="Sang trái">◀</button>
-                <button id="touchRight" class="touch-btn" type="button" aria-label="Sang phải">▶</button>
+                <button id="touchLeft" class="touch-btn" type="button" aria-label="Move Left">◀</button>
+                <button id="touchRight" class="touch-btn" type="button" aria-label="Move Right">▶</button>
             </div>
 
-            <!-- Cụm nút hành động JMP (Nhảy) & ATK (Chém kiếm) -->
             <div class="action-cluster">
-                <button id="touchJump" class="touch-btn btn-jump" type="button" aria-label="Nhảy">
+                <button id="touchJump" class="touch-btn btn-jump" type="button" aria-label="Jump">
                     <span>JMP</span>
-                    <span class="btn-sub">NHẢY</span>
+                    <span class="btn-sub" data-i18n="jumpSub">JUMP</span>
                 </button>
-                <button id="touchAttack" class="touch-btn btn-attack" type="button" aria-label="Chém kiếm">
+                <button id="touchAttack" class="touch-btn btn-attack" type="button" aria-label="Slash">
                     <span>ATK</span>
-                    <span class="btn-sub">CHÉM</span>
+                    <span class="btn-sub" data-i18n="atkSub">SLASH</span>
                 </button>
             </div>
         </div>
 
-        <!-- Bảng hướng dẫn phím bấm trên máy tính -->
-        <div class="controls-guide">
-            <div><span class="key-badge">A</span><span class="key-badge">D</span> hoặc <span class="key-badge">◀</span><span class="key-badge">▶</span> Di chuyển</div>
-            <div><span class="key-badge">W</span><span class="key-badge">▲</span><span class="key-badge">SPACE</span> Nhảy (Nhấn 2 lần để Nhảy Đúp)</div>
-            <div><span class="key-badge">J</span><span class="key-badge">Z</span> hoặc <span class="key-badge">CLICK</span> Chém kiếm</div>
-            <div><span class="key-badge">P</span><span class="key-badge">ESC</span> Tạm dừng</div>
+        <!-- Desktop Controls Guide -->
+        <div class="controls-guide liquid-glass">
+            <div><span class="key-badge">A</span><span class="key-badge">D</span> / <span class="key-badge">◀</span><span class="key-badge">▶</span> <span data-i18n="guideMove">Move</span></div>
+            <div><span class="key-badge">W</span><span class="key-badge">▲</span><span class="key-badge">SPACE</span> <span data-i18n="guideJump">Double Jump</span></div>
+            <div><span class="key-badge">S</span><span class="key-badge">▼</span> <span data-i18n="guideFastFall">Fast Fall</span></div>
+            <div><span class="key-badge">J</span><span class="key-badge">Z</span> / <span class="key-badge">CLICK</span> <span data-i18n="guideSlash">Arc Slash</span></div>
+            <div><span class="key-badge">1</span>-<span class="key-badge">5</span> / <span class="key-badge">Q</span> <span data-i18n="guideWeapon">Switch Weapon</span></div>
+            <div><span class="key-badge">P</span> / <span class="key-badge">ESC</span> <span data-i18n="guidePause">Pause</span></div>
         </div>
     </div>
 
 <script>
 /**
  * ============================================================================
- * 0. TIỆN ÍCH PHẢN HỒI XÚC GIÁC (HAPTIC VIBRATION) & TOÀN MÀN HÌNH
+ * 0. LOCALIZATION SYSTEM (ENGLISH DEFAULT + VIETNAMESE + GERMAN)
+ * ============================================================================
+ */
+const I18N = {
+    en: {
+        brand: "⚔️ PIXEL KNIGHT ADVENTURE",
+        gameTitle: "PIXEL KNIGHT ADVENTURE",
+        gameSubtitle: "Conquer 6 escalating realms, defeat bosses & elite bots to claim rare weapons, and banish the Shadow Overlord!",
+        startAdventure: "▶ START ADVENTURE",
+        pausedTitle: "GAME PAUSED",
+        pausedSubtitle: "Your knight rests beside the glowing campfire...",
+        resume: "▶ RESUME",
+        restart: "↻ RESTART",
+        gameOverTitle: "YOU HAVE FALLEN",
+        retryStage: "↻ RETRY STAGE",
+        backToStage1: "🏠 STAGE 1",
+        victoryTitle: "GRAND VICTORY!",
+        victorySubtitle: "The Shadow Overlord is vanquished! Peace returns to all 6 realms.",
+        playAgain: "⚔️ PLAY AGAIN",
+        jumpSub: "JUMP",
+        atkSub: "SLASH",
+        rotateHint: "📱 Rotate your phone landscape for a wider view!",
+        gotIt: "GOT IT",
+        guideMove: "Move",
+        guideJump: "Double Jump",
+        guideFastFall: "Fast Fall",
+        guideSlash: "Arc Slash",
+        guideWeapon: "Swap Weapon",
+        guidePause: "Pause",
+        themeLight: "☀️ LIGHT",
+        themeDark: "🌙 DARK",
+        fullEnter: "⛶ FULL",
+        fullExit: "✕ EXIT",
+        sfxOn: "🔊 SFX",
+        sfxOff: "🔇 MUTE",
+        pauseBtn: "⏸ PAUSE",
+        coins: "COINS",
+        score: "SCORE",
+        hpLabel: "HP",
+        bossName: "SHADOW OVERLORD",
+        botName: "WARDEN BOT",
+        dreadBotName: "DREAD JUGGERNAUT",
+        healText: "+2 HP",
+        weaponDropped: "WEAPON DROPPED: {w}!",
+        weaponEquipped: "EQUIPPED: {w}",
+        weaponAlready: "UPGRADED / READY: {w}",
+        portalLocked: "DEFEAT BOSSES FIRST!",
+        statsGameOver: "Score: {s} | Coins: {c}",
+        statsVictory: "Total Score: {s} | Total Coins: {c}",
+        stages: [
+            "1. ANCIENT WOODS",
+            "2. LAVA CAVERNS",
+            "3. SHADOW KEEP",
+            "4. FROST CITADEL",
+            "5. STORM FOUNDRY",
+            "6. ABYSSAL SANCTUM"
+        ],
+        weapons: {
+            iron_sword: "Iron Broadsword",
+            flame_blade: "Crimson Flameblade",
+            frost_katana: "Frost Katana",
+            thunder_scythe: "Thunder Scythe",
+            shadow_greatsword: "Shadow Greatsword"
+        }
+    },
+    vi: {
+        brand: "⚔️ HIỆP SĨ BÓNG ĐÊM",
+        gameTitle: "HIỆP SĨ BÓNG ĐÊM",
+        gameSubtitle: "Vượt qua 6 vùng đất nguy hiểm, hạ gục trùm & bot tinh anh để nhặt vũ khí hiếm và đánh bại Chúa Tể Hắc Ám!",
+        startAdventure: "▶ BẮT ĐẦU PHIÊU LƯU",
+        pausedTitle: "TẠM DỪNG",
+        pausedSubtitle: "Hiệp sĩ đang nghỉ ngơi bên đống lửa trại...",
+        resume: "▶ TIẾP TỤC",
+        restart: "↻ CHƠI LẠI",
+        gameOverTitle: "BẠN ĐÃ GỤC NGÃ",
+        retryStage: "↻ CHƠI LẠI MÀN NÀY",
+        backToStage1: "🏠 VỀ MÀN 1",
+        victoryTitle: "CHIẾN THẮNG VĨ ĐẠI!",
+        victorySubtitle: "Chúa Tể Hắc Ám đã bị tiêu diệt! Hòa bình trở lại trên cả 6 vùng đất.",
+        playAgain: "⚔️ CHƠI LẠI TỪ ĐẦU",
+        jumpSub: "NHẢY",
+        atkSub: "CHÉM",
+        rotateHint: "📱 Xoay ngang điện thoại để có tầm nhìn rộng nhất!",
+        gotIt: "ĐÃ HIỂU",
+        guideMove: "Di chuyển",
+        guideJump: "Nhảy đúp",
+        guideFastFall: "Rơi nhanh",
+        guideSlash: "Chém cung kiếm",
+        guideWeapon: "Đổi vũ khí",
+        guidePause: "Tạm dừng",
+        themeLight: "☀️ SÁNG",
+        themeDark: "🌙 TỐI",
+        fullEnter: "⛶ FULL",
+        fullExit: "✕ THOÁT",
+        sfxOn: "🔊 ÂM",
+        sfxOff: "🔇 TẮT",
+        pauseBtn: "⏸ DỪNG",
+        coins: "XU",
+        score: "ĐIỂM",
+        hpLabel: "MÁU",
+        bossName: "CHÚA TỂ HẮC ÁM",
+        botName: "BOT HỘ VỆ",
+        dreadBotName: "BOT THIẾT GIÁP",
+        healText: "+2 MÁU",
+        weaponDropped: "RƠI VŨ KHÍ: {w}!",
+        weaponEquipped: "ĐÃ TRANG BỊ: {w}",
+        weaponAlready: "ĐÃ SỞ HỮU: {w}",
+        portalLocked: "HÃY HẠ TRÙM TRƯỚC!",
+        statsGameOver: "Điểm: {s} | Xu: {c}",
+        statsVictory: "Tổng điểm: {s} | Tổng xu: {c}",
+        stages: [
+            "1. RỪNG CỔ ĐẠI",
+            "2. HANG DUNG NHAM",
+            "3. LÂU ĐÀI ĐÊM",
+            "4. PHÁO ĐÀI BĂNG",
+            "5. XƯỞNG SẤM SÉT",
+            "6. THÁNH ĐỊA VỰC THẲM"
+        ],
+        weapons: {
+            iron_sword: "Kiếm Sắt Hiệp Sĩ",
+            flame_blade: "Hỏa Kiếm Đỏ Rực",
+            frost_katana: "Băng Đao Hàn Khí",
+            thunder_scythe: "Lưỡi Hái Lôi Điện",
+            shadow_greatsword: "Đại Kiếm Bóng Đêm"
+        }
+    },
+    de: {
+        brand: "⚔️ PIXEL-RITTER ABENTEUER",
+        gameTitle: "PIXEL-RITTER ABENTEUER",
+        gameSubtitle: "Bezwinge 6 Welten, besiege Bosse & Kampf-Bots für seltene Waffen und stürze den Schattenfürsten!",
+        startAdventure: "▶ ABENTEUER STARTEN",
+        pausedTitle: "SPIEL PAUSIERT",
+        pausedSubtitle: "Dein Ritter ruht am flackernden Lagerfeuer...",
+        resume: "▶ FORTSETZEN",
+        restart: "↻ NEUSTART",
+        gameOverTitle: "DU BIST GEFALLEN",
+        retryStage: "↻ LEVEL WIEDERHOLEN",
+        backToStage1: "🏠 LEVEL 1",
+        victoryTitle: "GROSSER SIEG!",
+        victorySubtitle: "Der Schattenfürst ist besiegt! Frieden kehrt in alle 6 Reiche ein.",
+        playAgain: "⚔️ NOCHMAL SPIELEN",
+        jumpSub: "SPRING",
+        atkSub: "HIEB",
+        rotateHint: "📱 Drehe das Handy ins Querformat für beste Sicht!",
+        gotIt: "VERSTANDEN",
+        guideMove: "Bewegen",
+        guideJump: "Doppelsprung",
+        guideFastFall: "Schnellfall",
+        guideSlash: "Bogenhieb",
+        guideWeapon: "Waffe wechseln",
+        guidePause: "Pause",
+        themeLight: "☀️ HELL",
+        themeDark: "🌙 DUNKEL",
+        fullEnter: "⛶ VOLL",
+        fullExit: "✕ SCHL.",
+        sfxOn: "🔊 TON",
+        sfxOff: "🔇 AUS",
+        pauseBtn: "⏸ PAUSE",
+        coins: "MÜNZEN",
+        score: "PUNKTE",
+        hpLabel: "LP",
+        bossName: "SCHATTENFÜRST",
+        botName: "WÄCHTER-BOT",
+        dreadBotName: "SCHRECKENS-BOT",
+        healText: "+2 LP",
+        weaponDropped: "WAFFE FALLENGELASSEN: {w}!",
+        weaponEquipped: "AUSGERÜSTET: {w}",
+        weaponAlready: "BEREITS IM BESITZ: {w}",
+        portalLocked: "BESIEGE ZUERST DEN BOSS!",
+        statsGameOver: "Punkte: {s} | Münzen: {c}",
+        statsVictory: "Gesamtpunkte: {s} | Münzen: {c}",
+        stages: [
+            "1. URWALD",
+            "2. LAVAHÖHLEN",
+            "3. SCHATTENBURG",
+            "4. FROSTZITADELLE",
+            "5. STURMWERK",
+            "6. ABGRUND-SANCTUM"
+        ],
+        weapons: {
+            iron_sword: "Eisenschwert",
+            flame_blade: "Karmesin-Flammenklinge",
+            frost_katana: "Frost-Katana",
+            thunder_scythe: "Donnersense",
+            shadow_greatsword: "Schattengroßschwert"
+        }
+    }
+};
+
+let currentLang = 'en';
+let currentTheme = 'dark';
+
+function t(key, params = {}) {
+    const dict = I18N[currentLang] || I18N.en;
+    let str = dict[key] !== undefined ? dict[key] : (I18N.en[key] || key);
+    for (const [k, v] of Object.entries(params)) {
+        str = str.replace(`{${k}}`, v);
+    }
+    return str;
+}
+
+function getWeaponName(weaponId) {
+    const dict = I18N[currentLang]?.weapons || I18N.en.weapons;
+    return dict[weaponId] || I18N.en.weapons[weaponId] || weaponId;
+}
+
+function getStageName(stageIdx) {
+    const arr = I18N[currentLang]?.stages || I18N.en.stages;
+    return arr[stageIdx] || I18N.en.stages[stageIdx] || `Stage ${stageIdx + 1}`;
+}
+
+let toastTimeout = null;
+function showToast(message) {
+    const el = document.getElementById('toastBanner');
+    el.textContent = message;
+    el.classList.add('show');
+    if (toastTimeout) clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => {
+        el.classList.remove('show');
+    }, 2400);
+}
+
+function applyTranslations() {
+    document.documentElement.lang = currentLang;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        el.textContent = t(key);
+    });
+
+    const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+    document.getElementById('btnFullscreen').textContent = isFs ? t('fullExit') : t('fullEnter');
+    document.getElementById('btnTheme').textContent = currentTheme === 'dark' ? t('themeLight') : t('themeDark');
+    document.getElementById('btnAudio').textContent = sound.enabled ? t('sfxOn') : t('sfxOff');
+    document.getElementById('btnPause').textContent = t('pauseBtn');
+
+    document.getElementById('gameOverStats').textContent = t('statsGameOver', { s: score, c: coins });
+    document.getElementById('victoryStats').textContent = t('statsVictory', { s: score, c: coins });
+
+    renderStagePicker();
+    renderWeaponDock();
+}
+
+/**
+ * ============================================================================
+ * 1. HAPTIC FEEDBACK & SYNTHESIZED 8-BIT CHIPTUNE AUDIO (WEB AUDIO API)
  * ============================================================================
  */
 function triggerHaptic(ms = 15) {
     if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
         try {
             navigator.vibrate(ms);
-        } catch (e) {
-            // Bỏ qua trên thiết bị không hỗ trợ rung
-        }
+        } catch (e) {}
     }
 }
 
-/**
- * ============================================================================
- * 1. HỆ THỐNG ÂM THANH CHIPTUNE 8-BIT (WEB AUDIO API)
- * ============================================================================
- */
 class RetroSoundEngine {
     constructor() {
         this.ctx = null;
@@ -726,7 +1156,7 @@ class RetroSoundEngine {
         osc.type = type;
         osc.frequency.setValueAtTime(freq, now);
         if (slideFreq) {
-            osc.frequency.exponentialRampToValueAtTime(slideFreq, now + duration);
+            osc.frequency.exponentialRampToValueAtTime(Math.max(25, slideFreq), now + duration);
         }
 
         gain.gain.setValueAtTime(vol, now);
@@ -741,36 +1171,43 @@ class RetroSoundEngine {
 
     playJump(isDouble = false) {
         if (isDouble) {
-            this.playTone(320, 'square', 0.16, 0.1, 640);
+            this.playTone(340, 'square', 0.15, 0.09, 680);
         } else {
-            this.playTone(220, 'square', 0.14, 0.1, 460);
+            this.playTone(220, 'square', 0.13, 0.09, 450);
         }
     }
 
-    playSword() {
-        this.playTone(480, 'sawtooth', 0.09, 0.11, 110);
+    playSword(weaponType = 'iron_sword') {
+        const cfg = WEAPONS[weaponType] || WEAPONS.iron_sword;
+        this.playTone(cfg.slashStartFreq || 520, cfg.wave || 'sawtooth', 0.11, 0.11, cfg.slashEndFreq || 115);
     }
 
-    playHitEnemy() {
-        this.playTone(180, 'square', 0.12, 0.14, 65);
+    playHitEnemy(isHeavy = false) {
+        this.playTone(isHeavy ? 140 : 190, 'square', isHeavy ? 0.17 : 0.11, 0.14, 55);
+    }
+
+    playWeaponDrop() {
+        if (!this.enabled) return;
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((n, i) => setTimeout(() => this.playTone(n, 'square', 0.12, 0.11), i * 65));
     }
 
     playPlayerHurt() {
-        this.playTone(150, 'sawtooth', 0.28, 0.18, 45);
+        this.playTone(150, 'sawtooth', 0.26, 0.17, 45);
     }
 
     playCoin() {
         if (!this.enabled) return;
         this.init();
-        this.playTone(987.77, 'square', 0.07, 0.09);
-        setTimeout(() => this.playTone(1318.51, 'square', 0.16, 0.09), 65);
+        this.playTone(987.77, 'square', 0.07, 0.08);
+        setTimeout(() => this.playTone(1318.51, 'square', 0.15, 0.08), 65);
     }
 
     playHeal() {
         if (!this.enabled) return;
         const notes = [440, 554.37, 659.25, 880];
         notes.forEach((n, idx) => {
-            setTimeout(() => this.playTone(n, 'triangle', 0.12, 0.12), idx * 60);
+            setTimeout(() => this.playTone(n, 'triangle', 0.11, 0.11), idx * 55);
         });
     }
 
@@ -778,7 +1215,7 @@ class RetroSoundEngine {
         if (!this.enabled) return;
         const melody = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
         melody.forEach((n, i) => {
-            setTimeout(() => this.playTone(n, 'square', 0.15, 0.12), i * 110);
+            setTimeout(() => this.playTone(n, 'square', 0.14, 0.11), i * 105);
         });
     }
 
@@ -786,7 +1223,7 @@ class RetroSoundEngine {
         if (!this.enabled) return;
         const melody = [392.00, 369.99, 349.23, 329.63, 261.63];
         melody.forEach((n, i) => {
-            setTimeout(() => this.playTone(n, 'sawtooth', 0.22, 0.12), i * 160);
+            setTimeout(() => this.playTone(n, 'sawtooth', 0.21, 0.11), i * 150);
         });
     }
 
@@ -813,10 +1250,10 @@ class RetroSoundEngine {
             if (!this.enabled || !this.isPlayingBgm) return;
             const idx = this.bgmStep % leadNotes.length;
             if (leadNotes[idx] > 0) {
-                this.playTone(leadNotes[idx], 'triangle', 0.16, 0.045);
+                this.playTone(leadNotes[idx], 'triangle', 0.15, 0.04);
             }
             if (bassNotes[idx] > 0) {
-                this.playTone(bassNotes[idx], 'square', 0.14, 0.025);
+                this.playTone(bassNotes[idx], 'square', 0.13, 0.022);
             }
             this.bgmStep++;
         }, 210);
@@ -834,9 +1271,82 @@ const sound = new RetroSoundEngine();
 
 /**
  * ============================================================================
- * 2. BỘ VẼ SPRITE PIXEL ART BẰNG MA TRẬN ĐIỂM ẢNH (PIXEL MATRIX RENDERER)
+ * 2. WEAPON DEFINITIONS & PIXEL MATRIX SPRITE RENDERER
  * ============================================================================
  */
+const WEAPONS = {
+    iron_sword: {
+        id: 'iron_sword',
+        damage: 1,
+        range: 52,
+        cooldown: 20,
+        knockback: 20,
+        color: '#e5e5e5',
+        glow: '#90e0ef',
+        spark: '#ffffff',
+        wave: 'sawtooth',
+        slashStartFreq: 500,
+        slashEndFreq: 120,
+        sprite: 'sword_iron'
+    },
+    flame_blade: {
+        id: 'flame_blade',
+        damage: 2,
+        range: 58,
+        cooldown: 19,
+        knockback: 26,
+        color: '#ff5400',
+        glow: '#ffbd00',
+        spark: '#ff9e00',
+        wave: 'sawtooth',
+        slashStartFreq: 620,
+        slashEndFreq: 140,
+        sprite: 'sword_flame'
+    },
+    frost_katana: {
+        id: 'frost_katana',
+        damage: 2,
+        range: 64,
+        cooldown: 14,
+        knockback: 22,
+        color: '#48cae4',
+        glow: '#caf0f8',
+        spark: '#90e0ef',
+        wave: 'triangle',
+        slashStartFreq: 780,
+        slashEndFreq: 260,
+        sprite: 'sword_frost'
+    },
+    thunder_scythe: {
+        id: 'thunder_scythe',
+        damage: 3,
+        range: 74,
+        cooldown: 21,
+        knockback: 32,
+        color: '#fee440',
+        glow: '#00bbf9',
+        spark: '#fff3b0',
+        wave: 'square',
+        slashStartFreq: 920,
+        slashEndFreq: 180,
+        sprite: 'sword_thunder'
+    },
+    shadow_greatsword: {
+        id: 'shadow_greatsword',
+        damage: 4,
+        range: 82,
+        cooldown: 18,
+        knockback: 40,
+        color: '#c77dff',
+        glow: '#ff4d6d',
+        spark: '#e0aaff',
+        wave: 'sawtooth',
+        slashStartFreq: 420,
+        slashEndFreq: 80,
+        sprite: 'sword_shadow'
+    }
+};
+
 const PALETTE = {
     '.': null,
     'K': '#141118',
@@ -854,7 +1364,10 @@ const PALETTE = {
     'C': '#e5e5e5',
     'R': '#d90429',
     'T': '#8d99ae',
-    'E': '#edf2f4'
+    'E': '#edf2f4',
+    'I': '#48cae4',
+    'Y': '#fee440',
+    'F': '#ff5400'
 };
 
 const SPRITES = {
@@ -966,6 +1479,32 @@ const SPRITES = {
         "..KC....CK..",
         "..KK....KK.."
     ],
+    bot1: [
+        "...KKKKKK...",
+        "..KTTTTTTK..",
+        "..KTRRTRRK..",
+        "..KTTTTTTK..",
+        ".KKGGGGGGKK.",
+        "KTTKBBBBKTTK",
+        "KTTKBBBBKTTK",
+        ".KK.KTTK.KK.",
+        "....KTTK....",
+        "...KTT.TTK..",
+        "...KK...KK.."
+    ],
+    bot2: [
+        "...KKKKKK...",
+        "..KTTTTTTK..",
+        "..KTRRTRRK..",
+        "..KTTTTTTK..",
+        ".KKGGGGGGKK.",
+        "KTTKBBBBKTTK",
+        "KTTKBBBBKTTK",
+        ".KK.KTTK.KK.",
+        "....KTTK....",
+        "..KTT...TTK.",
+        "..KK.....KK."
+    ],
     boss: [
         ".KK..........KK.",
         "KRRK..KKKK..KRRK",
@@ -983,6 +1522,61 @@ const SPRITES = {
         "...KVVV..VVVK...",
         "...KVVV..VVVK...",
         "..KKKK....KKKK.."
+    ],
+    sword_iron: [
+        ".......KK",
+        "......KCK",
+        ".....KCK.",
+        "....KCK..",
+        "...KCK...",
+        "..KGGK...",
+        ".KGWGGK..",
+        "KGGK.KCK.",
+        ".KK...KK."
+    ],
+    sword_flame: [
+        ".......KK",
+        "......KFK",
+        ".....KFK.",
+        "....KFK..",
+        "...KFK...",
+        "..KGGK...",
+        ".KGOGGK..",
+        "KGGK.KFK.",
+        ".KK...KK."
+    ],
+    sword_frost: [
+        ".......KK",
+        "......KIK",
+        ".....KIK.",
+        "....KIK..",
+        "...KIK...",
+        "..KBBK...",
+        ".KBWBK...",
+        "KBBK.KIK.",
+        ".KK...KK."
+    ],
+    sword_thunder: [
+        ".......KK",
+        "......KYK",
+        ".....KYK.",
+        "....KYK..",
+        "...KYK...",
+        "..KGGK...",
+        ".KGWGGK..",
+        "KGGK.KYK.",
+        ".KK...KK."
+    ],
+    sword_shadow: [
+        ".......KK",
+        "......KPK",
+        ".....KPK.",
+        "....KPK..",
+        "...KPK...",
+        "..KVVVVK.",
+        ".KVRRVVK.",
+        "KVVVK.KPK",
+        ".KK....KK"
     ],
     coin1: [
         "..KKKK..",
@@ -1050,8 +1644,8 @@ function getSpriteCanvas(name, scale = 3, flipX = false) {
     const h = matrix.length;
     const w = matrix[0].length;
     const off = document.createElement('canvas');
-    off.width = w * scale;
-    off.height = h * scale;
+    off.width = Math.ceil(w * scale);
+    off.height = Math.ceil(h * scale);
     const octx = off.getContext('2d');
 
     for (let y = 0; y < h; y++) {
@@ -1061,7 +1655,7 @@ function getSpriteCanvas(name, scale = 3, flipX = false) {
             if (color) {
                 octx.fillStyle = color;
                 const drawX = flipX ? (w - 1 - x) * scale : x * scale;
-                octx.fillRect(drawX, y * scale, scale, scale);
+                octx.fillRect(Math.floor(drawX), Math.floor(y * scale), Math.ceil(scale), Math.ceil(scale));
             }
         }
     }
@@ -1072,171 +1666,206 @@ function getSpriteCanvas(name, scale = 3, flipX = false) {
 
 /**
  * ============================================================================
- * 3. CẤU HÌNH 3 MÀN CHƠI VỚI ĐỘ KHÓ TĂNG DẦN
+ * 3. SIX ESCALATING STAGES WITH BOTS, MINI-BOSSES & WEAPON DROPS
  * ============================================================================
  */
 const LEVELS = [
+    // Stage 1: Ancient Woods
     {
-        name: "MÀN 1: RỪNG CỔ ĐẠI",
-        skyTop: "#1d3557",
-        skyBottom: "#457b9d",
-        mountainColor: "#2a4d69",
-        hillColor: "#2d6a4f",
-        tileTop: "#52b788",
-        tileBody: "#40916c",
-        tileDark: "#1b4332",
-        width: 2600,
-        height: 450,
-        spawn: { x: 70, y: 300 },
-        portal: { x: 2450, y: 296 },
+        skyTop: "#1d3557", skyBottom: "#457b9d", mountainColor: "#2a4d69", hillColor: "#2d6a4f",
+        tileTop: "#52b788", tileBody: "#40916c", tileDark: "#1b4332",
+        width: 2600, height: 450, spawn: { x: 70, y: 300 }, portal: { x: 2450, y: 296 },
         platforms: [
-            { x: 0, y: 380, w: 620, h: 70 },
-            { x: 700, y: 380, w: 540, h: 70 },
-            { x: 1330, y: 380, w: 620, h: 70 },
-            { x: 2040, y: 380, w: 560, h: 70 },
-            { x: 260, y: 290, w: 130, h: 24 },
-            { x: 460, y: 230, w: 120, h: 24 },
-            { x: 820, y: 280, w: 150, h: 24 },
-            { x: 1050, y: 210, w: 140, h: 24 },
-            { x: 1450, y: 270, w: 160, h: 24 },
-            { x: 1700, y: 210, w: 150, h: 24 },
+            { x: 0, y: 380, w: 620, h: 70 }, { x: 700, y: 380, w: 540, h: 70 },
+            { x: 1330, y: 380, w: 620, h: 70 }, { x: 2040, y: 380, w: 560, h: 70 },
+            { x: 260, y: 290, w: 130, h: 24 }, { x: 460, y: 230, w: 120, h: 24 },
+            { x: 820, y: 280, w: 150, h: 24 }, { x: 1050, y: 210, w: 140, h: 24 },
+            { x: 1450, y: 270, w: 160, h: 24 }, { x: 1700, y: 210, w: 150, h: 24 },
             { x: 2150, y: 280, w: 140, h: 24 }
         ],
         movingPlatforms: [
             { x: 1245, y: 320, w: 75, h: 18, vx: 0, vy: 1.2, minY: 230, maxY: 360 }
         ],
         spikes: [
-            { x: 520, y: 364, w: 64 },
-            { x: 960, y: 364, w: 64 },
-            { x: 1620, y: 364, w: 80 }
+            { x: 520, y: 364, w: 64 }, { x: 960, y: 364, w: 64 }, { x: 1620, y: 364, w: 80 }
         ],
         enemies: [
             { type: 'slime', x: 380, y: 340, minX: 250, maxX: 490 },
             { type: 'slime', x: 850, y: 340, minX: 720, maxX: 930 },
             { type: 'bat', x: 1120, y: 150, minX: 1020, maxX: 1260 },
             { type: 'slime', x: 1500, y: 340, minX: 1360, maxX: 1590 },
-            { type: 'bat', x: 1780, y: 150, minX: 1680, maxX: 1920 },
             { type: 'skeleton', x: 2220, y: 330, minX: 2080, maxX: 2380 }
         ],
         items: [
-            { type: 'coin', x: 300, y: 250 }, { type: 'coin', x: 340, y: 250 },
-            { type: 'coin', x: 490, y: 190 }, { type: 'coin', x: 530, y: 190 },
-            { type: 'coin', x: 860, y: 240 }, { type: 'coin', x: 900, y: 240 },
-            { type: 'potion', x: 1100, y: 170 },
-            { type: 'coin', x: 1500, y: 230 }, { type: 'coin', x: 1540, y: 230 },
-            { type: 'coin', x: 1750, y: 170 }, { type: 'coin', x: 1790, y: 170 },
-            { type: 'coin', x: 2200, y: 240 }
+            { type: 'coin', x: 300, y: 250 }, { type: 'coin', x: 490, y: 190 },
+            { type: 'coin', x: 860, y: 240 }, { type: 'potion', x: 1100, y: 170 },
+            { type: 'coin', x: 1500, y: 230 }, { type: 'coin', x: 2200, y: 240 }
         ]
     },
+    // Stage 2: Lava Caverns (Drops Crimson Flameblade from Warden Bot)
     {
-        name: "MÀN 2: HANG ĐỘNG DUNG NHAM",
-        skyTop: "#2b090e",
-        skyBottom: "#6a141d",
-        mountainColor: "#470d14",
-        hillColor: "#380a10",
-        tileTop: "#e85d04",
-        tileBody: "#5c4d4d",
-        tileDark: "#2b2424",
-        width: 2900,
-        height: 450,
-        spawn: { x: 70, y: 300 },
-        portal: { x: 2750, y: 296 },
+        skyTop: "#2b090e", skyBottom: "#6a141d", mountainColor: "#470d14", hillColor: "#380a10",
+        tileTop: "#e85d04", tileBody: "#5c4d4d", tileDark: "#2b2424",
+        width: 2900, height: 450, spawn: { x: 70, y: 300 }, portal: { x: 2750, y: 296 },
         platforms: [
-            { x: 0, y: 380, w: 480, h: 70 },
-            { x: 580, y: 380, w: 460, h: 70 },
-            { x: 1280, y: 380, w: 500, h: 70 },
-            { x: 2050, y: 380, w: 850, h: 70 },
-            { x: 240, y: 280, w: 120, h: 24 },
-            { x: 410, y: 210, w: 110, h: 24 },
-            { x: 680, y: 280, w: 130, h: 24 },
-            { x: 880, y: 210, w: 130, h: 24 },
-            { x: 1380, y: 270, w: 140, h: 24 },
-            { x: 1600, y: 200, w: 130, h: 24 },
-            { x: 2220, y: 280, w: 150, h: 24 },
-            { x: 2460, y: 220, w: 150, h: 24 }
+            { x: 0, y: 380, w: 500, h: 70 }, { x: 600, y: 380, w: 520, h: 70 },
+            { x: 1300, y: 380, w: 560, h: 70 }, { x: 2020, y: 380, w: 880, h: 70 },
+            { x: 240, y: 280, w: 120, h: 24 }, { x: 680, y: 280, w: 130, h: 24 },
+            { x: 880, y: 210, w: 130, h: 24 }, { x: 1420, y: 270, w: 140, h: 24 },
+            { x: 2220, y: 280, w: 150, h: 24 }, { x: 2460, y: 220, w: 150, h: 24 }
         ],
         movingPlatforms: [
-            { x: 1060, y: 310, w: 90, h: 18, vx: 1.6, vy: 0, minX: 1050, maxX: 1180 },
-            { x: 1820, y: 300, w: 90, h: 18, vx: 1.8, vy: 0, minX: 1800, maxX: 1950 }
+            { x: 1130, y: 310, w: 90, h: 18, vx: 1.6, vy: 0, minX: 1120, maxX: 1250 },
+            { x: 1870, y: 300, w: 90, h: 18, vx: 1.8, vy: 0, minX: 1860, maxX: 1980 }
         ],
         spikes: [
-            { x: 360, y: 364, w: 80 },
-            { x: 780, y: 364, w: 96 },
-            { x: 1500, y: 364, w: 96 },
-            { x: 2300, y: 364, w: 112 }
+            { x: 370, y: 364, w: 80 }, { x: 780, y: 364, w: 80 }, { x: 1540, y: 364, w: 96 }
         ],
         enemies: [
             { type: 'skeleton', x: 260, y: 330, minX: 160, maxX: 340 },
             { type: 'bat', x: 520, y: 170, minX: 420, maxX: 660 },
-            { type: 'slime', x: 640, y: 340, minX: 590, maxX: 760 },
-            { type: 'skeleton', x: 920, y: 330, minX: 880, maxX: 1020 },
-            { type: 'bat', x: 1200, y: 180, minX: 1080, maxX: 1320 },
-            { type: 'skeleton', x: 1400, y: 330, minX: 1300, maxX: 1480 },
-            { type: 'bat', x: 1680, y: 150, minX: 1580, maxX: 1820 },
-            { type: 'skeleton', x: 2150, y: 330, minX: 2070, maxX: 2280 },
-            { type: 'skeleton', x: 2520, y: 330, minX: 2430, maxX: 2660 }
+            { type: 'skeleton', x: 920, y: 330, minX: 880, maxX: 1060 },
+            { type: 'bat', x: 1480, y: 160, minX: 1360, maxX: 1650 },
+            { type: 'bot', x: 2420, y: 335, minX: 2140, maxX: 2660, dropWeapon: 'flame_blade' }
         ],
         items: [
-            { type: 'coin', x: 280, y: 240 }, { type: 'coin', x: 440, y: 170 },
-            { type: 'coin', x: 720, y: 240 }, { type: 'potion', x: 920, y: 170 },
-            { type: 'coin', x: 1100, y: 250 }, { type: 'coin', x: 1420, y: 230 },
-            { type: 'coin', x: 1640, y: 160 }, { type: 'potion', x: 2270, y: 240 },
-            { type: 'coin', x: 2500, y: 180 }, { type: 'coin', x: 2540, y: 180 }
+            { type: 'coin', x: 280, y: 240 }, { type: 'coin', x: 720, y: 240 },
+            { type: 'potion', x: 920, y: 170 }, { type: 'coin', x: 1460, y: 230 },
+            { type: 'potion', x: 2270, y: 240 }, { type: 'coin', x: 2500, y: 180 }
         ]
     },
+    // Stage 3: Shadow Keep
     {
-        name: "MÀN 3: LÂU ĐÀI BÓNG ĐÊM",
-        skyTop: "#10002b",
-        skyBottom: "#3c096c",
-        mountainColor: "#240046",
-        hillColor: "#1a0033",
-        tileTop: "#9d4edd",
-        tileBody: "#3d348b",
-        tileDark: "#1d1847",
-        width: 2800,
-        height: 450,
-        spawn: { x: 70, y: 300 },
-        portal: { x: 2660, y: 296, requiresBoss: true },
+        skyTop: "#10002b", skyBottom: "#3c096c", mountainColor: "#240046", hillColor: "#1a0033",
+        tileTop: "#9d4edd", tileBody: "#3d348b", tileDark: "#1d1847",
+        width: 2950, height: 450, spawn: { x: 70, y: 300 }, portal: { x: 2810, y: 296 },
         platforms: [
-            { x: 0, y: 380, w: 500, h: 70 },
-            { x: 620, y: 380, w: 480, h: 70 },
-            { x: 1220, y: 380, w: 480, h: 70 },
-            { x: 1820, y: 380, w: 980, h: 70 },
-            { x: 260, y: 270, w: 130, h: 24 },
-            { x: 760, y: 260, w: 140, h: 24 },
-            { x: 1340, y: 260, w: 140, h: 24 },
-            { x: 1960, y: 270, w: 150, h: 24 },
-            { x: 2320, y: 270, w: 150, h: 24 }
+            { x: 0, y: 380, w: 520, h: 70 }, { x: 640, y: 380, w: 520, h: 70 },
+            { x: 1280, y: 380, w: 540, h: 70 }, { x: 1940, y: 380, w: 1010, h: 70 },
+            { x: 260, y: 270, w: 130, h: 24 }, { x: 780, y: 260, w: 140, h: 24 },
+            { x: 1420, y: 260, w: 140, h: 24 }, { x: 2120, y: 270, w: 150, h: 24 },
+            { x: 2450, y: 220, w: 150, h: 24 }
         ],
         movingPlatforms: [
-            { x: 520, y: 310, w: 80, h: 18, vx: 0, vy: 1.8, minY: 220, maxY: 360 },
-            { x: 1720, y: 310, w: 80, h: 18, vx: 0, vy: 1.8, minY: 220, maxY: 360 }
+            { x: 535, y: 310, w: 85, h: 18, vx: 0, vy: 1.8, minY: 220, maxY: 360 },
+            { x: 1835, y: 310, w: 85, h: 18, vx: 0, vy: 1.8, minY: 220, maxY: 360 }
         ],
         spikes: [
-            { x: 380, y: 364, w: 80 },
-            { x: 860, y: 364, w: 96 },
-            { x: 1420, y: 364, w: 96 }
+            { x: 390, y: 364, w: 80 }, { x: 920, y: 364, w: 96 }, { x: 1560, y: 364, w: 96 }
         ],
         enemies: [
             { type: 'skeleton', x: 250, y: 330, minX: 150, maxX: 360 },
-            { type: 'bat', x: 550, y: 160, minX: 460, maxX: 680 },
-            { type: 'skeleton', x: 720, y: 330, minX: 640, maxX: 840 },
-            { type: 'bat', x: 1120, y: 160, minX: 1020, maxX: 1260 },
-            { type: 'skeleton', x: 1300, y: 330, minX: 1240, maxX: 1400 },
-            { type: 'boss', x: 2350, y: 300, minX: 1880, maxX: 2600 }
+            { type: 'bat', x: 720, y: 150, minX: 640, maxX: 880 },
+            { type: 'bot', x: 1340, y: 335, minX: 1290, maxX: 1520 },
+            { type: 'skeleton', x: 2150, y: 330, minX: 2000, maxX: 2350 },
+            { type: 'bat', x: 2500, y: 150, minX: 2350, maxX: 2680 }
         ],
         items: [
-            { type: 'coin', x: 300, y: 230 }, { type: 'coin', x: 800, y: 220 },
-            { type: 'potion', x: 1390, y: 220 },
-            { type: 'potion', x: 2010, y: 230 },
-            { type: 'coin', x: 2370, y: 230 }, { type: 'coin', x: 2410, y: 230 }
+            { type: 'coin', x: 300, y: 230 }, { type: 'coin', x: 820, y: 220 },
+            { type: 'potion', x: 1460, y: 220 }, { type: 'potion', x: 2170, y: 230 },
+            { type: 'coin', x: 2490, y: 180 }
+        ]
+    },
+    // Stage 4: Frost Citadel (Drops Frost Katana from Dread Juggernaut)
+    {
+        skyTop: "#091d36", skyBottom: "#1b4965", mountainColor: "#13315c", hillColor: "#22577a",
+        tileTop: "#90e0ef", tileBody: "#3a6ea5", tileDark: "#1d3557",
+        width: 3050, height: 450, spawn: { x: 70, y: 300 }, portal: { x: 2900, y: 296 },
+        platforms: [
+            { x: 0, y: 380, w: 480, h: 70 }, { x: 610, y: 380, w: 500, h: 70 },
+            { x: 1260, y: 380, w: 520, h: 70 }, { x: 1920, y: 380, w: 1130, h: 70 },
+            { x: 220, y: 280, w: 125, h: 24 }, { x: 400, y: 210, w: 115, h: 24 },
+            { x: 760, y: 270, w: 140, h: 24 }, { x: 1400, y: 260, w: 150, h: 24 },
+            { x: 2150, y: 270, w: 150, h: 24 }, { x: 2520, y: 220, w: 160, h: 24 }
+        ],
+        movingPlatforms: [
+            { x: 1125, y: 310, w: 95, h: 18, vx: 2.0, vy: 0, minX: 1115, maxX: 1235 },
+            { x: 1800, y: 310, w: 85, h: 18, vx: 0, vy: 2.1, minY: 220, maxY: 360 }
+        ],
+        spikes: [
+            { x: 350, y: 364, w: 80 }, { x: 920, y: 364, w: 96 }, { x: 1620, y: 364, w: 96 }
+        ],
+        enemies: [
+            { type: 'skeleton', x: 240, y: 330, minX: 140, maxX: 330 },
+            { type: 'bat', x: 800, y: 150, minX: 650, maxX: 950 },
+            { type: 'bot', x: 1450, y: 335, minX: 1300, maxX: 1590 },
+            { type: 'skeleton', x: 2100, y: 330, minX: 1960, maxX: 2260 },
+            { type: 'dreadbot', x: 2620, y: 320, minX: 2320, maxX: 2830, dropWeapon: 'frost_katana' }
+        ],
+        items: [
+            { type: 'coin', x: 260, y: 240 }, { type: 'potion', x: 440, y: 170 },
+            { type: 'coin', x: 800, y: 230 }, { type: 'coin', x: 1450, y: 220 },
+            { type: 'potion', x: 2200, y: 230 }, { type: 'coin', x: 2560, y: 180 }
+        ]
+    },
+    // Stage 5: Storm Foundry (Drops Thunder Scythe from Dread Juggernaut)
+    {
+        skyTop: "#1b1634", skyBottom: "#3a2e6b", mountainColor: "#271f4d", hillColor: "#2e2459",
+        tileTop: "#fee440", tileBody: "#4a4e69", tileDark: "#22223b",
+        width: 3100, height: 450, spawn: { x: 70, y: 300 }, portal: { x: 2950, y: 296 },
+        platforms: [
+            { x: 0, y: 380, w: 460, h: 70 }, { x: 600, y: 380, w: 500, h: 70 },
+            { x: 1260, y: 380, w: 520, h: 70 }, { x: 1940, y: 380, w: 1160, h: 70 },
+            { x: 210, y: 275, w: 125, h: 24 }, { x: 740, y: 260, w: 140, h: 24 },
+            { x: 1380, y: 260, w: 150, h: 24 }, { x: 2180, y: 270, w: 150, h: 24 },
+            { x: 2540, y: 215, w: 160, h: 24 }
+        ],
+        movingPlatforms: [
+            { x: 480, y: 315, w: 90, h: 18, vx: 1.9, vy: 0, minX: 470, maxX: 585 },
+            { x: 1810, y: 310, w: 95, h: 18, vx: 2.2, vy: 0, minX: 1800, maxX: 1925 }
+        ],
+        spikes: [
+            { x: 330, y: 364, w: 80 }, { x: 920, y: 364, w: 96 }, { x: 1580, y: 364, w: 112 }
+        ],
+        enemies: [
+            { type: 'bot', x: 240, y: 335, minX: 130, maxX: 310 },
+            { type: 'bat', x: 780, y: 150, minX: 640, maxX: 920 },
+            { type: 'skeleton', x: 1360, y: 330, minX: 1280, maxX: 1520 },
+            { type: 'bat', x: 2100, y: 150, minX: 1980, maxX: 2350 },
+            { type: 'dreadbot', x: 2680, y: 320, minX: 2350, maxX: 2880, dropWeapon: 'thunder_scythe' }
+        ],
+        items: [
+            { type: 'coin', x: 250, y: 235 }, { type: 'potion', x: 780, y: 220 },
+            { type: 'coin', x: 1420, y: 220 }, { type: 'potion', x: 2220, y: 230 },
+            { type: 'coin', x: 2580, y: 175 }
+        ]
+    },
+    // Stage 6: Abyssal Sanctum (Shadow Overlord drops Shadow Greatsword)
+    {
+        skyTop: "#090414", skyBottom: "#3a0ca3", mountainColor: "#240046", hillColor: "#180030",
+        tileTop: "#ff4d6d", tileBody: "#2b2d42", tileDark: "#141522",
+        width: 3000, height: 450, spawn: { x: 70, y: 300 }, portal: { x: 2860, y: 296, requiresBoss: true },
+        platforms: [
+            { x: 0, y: 380, w: 520, h: 70 }, { x: 660, y: 380, w: 520, h: 70 },
+            { x: 1320, y: 380, w: 520, h: 70 }, { x: 1960, y: 380, w: 1040, h: 70 },
+            { x: 260, y: 270, w: 130, h: 24 }, { x: 820, y: 260, w: 140, h: 24 },
+            { x: 1460, y: 260, w: 140, h: 24 }, { x: 2140, y: 270, w: 150, h: 24 },
+            { x: 2520, y: 270, w: 150, h: 24 }
+        ],
+        movingPlatforms: [
+            { x: 540, y: 310, w: 95, h: 18, vx: 0, vy: 2.2, minY: 220, maxY: 360 },
+            { x: 1850, y: 310, w: 95, h: 18, vx: 0, vy: 2.2, minY: 220, maxY: 360 }
+        ],
+        spikes: [
+            { x: 390, y: 364, w: 80 }, { x: 980, y: 364, w: 96 }, { x: 1620, y: 364, w: 96 }
+        ],
+        enemies: [
+            { type: 'bot', x: 260, y: 335, minX: 150, maxX: 360 },
+            { type: 'bat', x: 840, y: 150, minX: 700, maxX: 1050 },
+            { type: 'dreadbot', x: 1500, y: 320, minX: 1350, maxX: 1600 },
+            { type: 'boss', x: 2500, y: 308, minX: 2020, maxX: 2800, dropWeapon: 'shadow_greatsword' }
+        ],
+        items: [
+            { type: 'coin', x: 300, y: 230 }, { type: 'potion', x: 860, y: 220 },
+            { type: 'potion', x: 1500, y: 220 }, { type: 'potion', x: 2190, y: 230 },
+            { type: 'coin', x: 2560, y: 230 }
         ]
     }
 ];
 
 /**
  * ============================================================================
- * 4. KHỞI TẠO BIẾN TOÀN CỤC & ENGINE TRÒ CHƠI
+ * 4. GAME ENGINE STATE, HIT-STOP, SLASH TRAILS & WEAPON PICKUPS
  * ============================================================================
  */
 const canvas = document.getElementById('gameCanvas');
@@ -1248,6 +1877,7 @@ canvas.width = GAME_W;
 canvas.height = GAME_H;
 
 let gameState = 'START';
+let selectedStartLevelIdx = 0;
 let currentLevelIdx = 0;
 let score = 0;
 let coins = 0;
@@ -1256,67 +1886,119 @@ let levelStartCoins = 0;
 
 let cameraX = 0;
 let screenShake = 0;
+let hitStopFrames = 0;
 let levelBannerTimer = 0;
+
+let unlockedWeapons = ['iron_sword'];
+let equippedWeaponId = 'iron_sword';
 
 const keys = {
     left: false,
     right: false,
+    down: false,
     jumpPressed: false,
     attackPressed: false
 };
 
 const player = {
-    x: 70,
-    y: 300,
-    w: 30,
-    h: 36,
-    vx: 0,
-    vy: 0,
-    speed: 4.2,
-    jumpForce: -10.5,
-    grounded: false,
-    jumpsLeft: 2,
-    facing: 1,
-    hp: 5,
-    maxHp: 5,
-    invulnTimer: 0,
-    attackTimer: 0,
-    attackCooldown: 0,
-    animTimer: 0,
-    animFrame: 0
+    x: 70, y: 300, w: 30, h: 36,
+    vx: 0, vy: 0,
+    speed: 4.3, jumpForce: -10.6,
+    grounded: false, jumpsLeft: 2,
+    facing: 1, hp: 5, maxHp: 5,
+    invulnTimer: 0, attackTimer: 0, attackDuration: 15, attackCooldown: 0,
+    animTimer: 0, animFrame: 0
 };
 
 let currentLevelData = null;
 let enemies = [];
 let items = [];
+let weaponPickups = [];
+let slashEffects = [];
 let particles = [];
 let floatingTexts = [];
 let movingPlatforms = [];
 
-function spawnParticles(x, y, color, count = 8, speed = 3.5) {
+function equipWeapon(weaponId) {
+    if (!unlockedWeapons.includes(weaponId)) return;
+    equippedWeaponId = weaponId;
+    renderWeaponDock();
+    showToast(t('weaponEquipped', { w: getWeaponName(weaponId) }));
+}
+
+function cycleWeapon() {
+    if (unlockedWeapons.length <= 1) return;
+    const idx = unlockedWeapons.indexOf(equippedWeaponId);
+    const nextIdx = (idx + 1) % unlockedWeapons.length;
+    equipWeapon(unlockedWeapons[nextIdx]);
+}
+
+function renderWeaponDock() {
+    const dock = document.getElementById('weaponDock');
+    dock.innerHTML = '';
+    unlockedWeapons.forEach((wId, idx) => {
+        const wDef = WEAPONS[wId];
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `weapon-slot ${equippedWeaponId === wId ? 'equipped' : ''}`;
+        btn.innerHTML = `<span class="weapon-swatch" style="background:${wDef.color};box-shadow:0 0 6px ${wDef.glow}"></span><span>${idx + 1}.${getWeaponName(wId)}</span>`;
+        btn.addEventListener('click', () => equipWeapon(wId));
+        dock.appendChild(btn);
+    });
+}
+
+function renderStagePicker() {
+    const picker = document.getElementById('stagePicker');
+    picker.innerHTML = '';
+    for (let i = 0; i < LEVELS.length; i++) {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = `stage-chip ${selectedStartLevelIdx === i ? 'selected' : ''}`;
+        chip.textContent = getStageName(i);
+        chip.addEventListener('click', () => {
+            selectedStartLevelIdx = i;
+            renderStagePicker();
+            loadLevel(i, false);
+        });
+        picker.appendChild(chip);
+    }
+}
+
+function spawnParticles(x, y, color, count = 8, speed = 3.5, dirAngle = null) {
     for (let i = 0; i < count; i++) {
-        const angle = Math.random() * Math.PI * 2;
-        const spd = (Math.random() * 0.7 + 0.3) * speed;
+        const angle = dirAngle !== null
+            ? dirAngle + (Math.random() - 0.5) * 1.15
+            : Math.random() * Math.PI * 2;
+        const spd = (Math.random() * 0.7 + 0.35) * speed;
         particles.push({
             x, y,
             vx: Math.cos(angle) * spd,
-            vy: Math.sin(angle) * spd - 1,
-            size: Math.floor(Math.random() * 4) + 3,
+            vy: Math.sin(angle) * spd - 0.8,
+            size: Math.floor(Math.random() * 4) + 2,
             color,
-            life: 22 + Math.random() * 14,
-            maxLife: 36
+            life: 18 + Math.random() * 14,
+            maxLife: 32
         });
     }
 }
 
 function spawnFloatingText(x, y, text, color = '#ffd166') {
-    floatingTexts.push({
-        x, y,
-        text,
-        color,
-        vy: -1.1,
-        life: 45
+    floatingTexts.push({ x, y, text, color, vy: -1.15, life: 48 });
+}
+
+function spawnWeaponPickup(x, y, weaponId) {
+    weaponPickups.push({
+        x: x - 14,
+        y: y - 24,
+        w: 30,
+        h: 30,
+        vy: -5.5,
+        weaponId,
+        collected: false,
+        bob: 0
     });
+    sound.playWeaponDrop();
+    showToast(t('weaponDropped', { w: getWeaponName(weaponId) }));
 }
 
 function loadLevel(idx, keepStats = true) {
@@ -1343,38 +2025,42 @@ function loadLevel(idx, keepStats = true) {
     player.facing = 1;
     player.invulnTimer = 0;
     player.attackTimer = 0;
+    player.attackCooldown = 0;
 
     movingPlatforms = template.movingPlatforms.map(p => ({ ...p }));
 
     enemies = template.enemies.map(e => {
         if (e.type === 'slime') {
-            return { ...e, w: 36, h: 24, vx: 1.3, hp: 2, maxHp: 2, hitTimer: 0, anim: 0 };
+            return { ...e, w: 36, h: 24, vx: 1.4, hp: 2, maxHp: 2, hitTimer: 0, anim: 0, pts: 100 };
         } else if (e.type === 'bat') {
-            return { ...e, w: 42, h: 21, vx: 2.0, baseY: e.y, hp: 2, maxHp: 2, hitTimer: 0, anim: Math.random() * 10 };
+            return { ...e, w: 42, h: 21, vx: 2.1, baseY: e.y, hp: 2, maxHp: 2, hitTimer: 0, anim: Math.random() * 10, pts: 120 };
         } else if (e.type === 'skeleton') {
-            return { ...e, w: 36, h: 42, vx: 1.8, hp: 3, maxHp: 3, hitTimer: 0, anim: 0 };
+            return { ...e, w: 36, h: 42, vx: 1.9, hp: 4, maxHp: 4, hitTimer: 0, anim: 0, pts: 220 };
+        } else if (e.type === 'bot') {
+            return { ...e, w: 36, h: 42, vx: 2.3, hp: 7, maxHp: 7, hitTimer: 0, anim: 0, pts: 450, isMiniBoss: true };
+        } else if (e.type === 'dreadbot') {
+            return { ...e, w: 48, h: 56, vx: 2.5, hp: 11, maxHp: 11, hitTimer: 0, anim: 0, pts: 700, isMiniBoss: true };
         } else if (e.type === 'boss') {
-            return { ...e, w: 64, h: 72, vx: 2.2, vy: 0, hp: 18, maxHp: 18, hitTimer: 0, anim: 0, attackCd: 90 };
+            return { ...e, w: 64, h: 72, vx: 2.4, vy: 0, hp: 24, maxHp: 24, hitTimer: 0, anim: 0, attackCd: 95, pts: 1500, isMiniBoss: true };
         }
     });
 
     items = template.items.map(it => ({
-        ...it,
-        w: 24,
-        h: 24,
-        collected: false,
-        bobOffset: Math.random() * Math.PI * 2
+        ...it, w: 24, h: 24, collected: false, bobOffset: Math.random() * Math.PI * 2
     }));
 
+    weaponPickups = [];
+    slashEffects = [];
     particles = [];
     floatingTexts = [];
     cameraX = 0;
-    levelBannerTimer = 140;
+    hitStopFrames = 0;
+    levelBannerTimer = 130;
 }
 
 /**
  * ============================================================================
- * 5. XỬ LÝ VA CHẠM & LOGIC CẬP NHẬT (UPDATE LOOP)
+ * 5. COLLISION, REALISTIC ARC SLASH & UPDATE LOOP
  * ============================================================================
  */
 function rectIntersect(a, b) {
@@ -1393,48 +2079,86 @@ function triggerJump() {
         player.jumpsLeft--;
         sound.playJump(isDouble);
         triggerHaptic(15);
-        spawnParticles(player.x + player.w / 2, player.y + player.h, isDouble ? '#90e0ef' : '#d8d4e8', 7, 2.5);
+        spawnParticles(player.x + player.w / 2, player.y + player.h, isDouble ? '#90e0ef' : '#d8d4e8', 7, 2.5, Math.PI / 2);
     }
 }
 
 function triggerAttack() {
     if (gameState !== 'PLAYING') return;
     if (player.attackCooldown <= 0) {
-        player.attackTimer = 14;
-        player.attackCooldown = 22;
-        sound.playSword();
+        const wDef = WEAPONS[equippedWeaponId] || WEAPONS.iron_sword;
+        player.attackTimer = player.attackDuration;
+        player.attackCooldown = wDef.cooldown;
+        sound.playSword(wDef.id);
+
+        // Create realistic curved crescent slash effect
+        slashEffects.push({
+            x: player.x + player.w / 2 + player.facing * 12,
+            y: player.y + player.h / 2,
+            radius: wDef.range * 0.78,
+            facing: player.facing,
+            color: wDef.color,
+            glow: wDef.glow,
+            life: 11,
+            maxLife: 11
+        });
+
+        // Directional motion sparks from blade swing
+        const baseAngle = player.facing === 1 ? -0.35 : Math.PI + 0.35;
+        spawnParticles(
+            player.x + player.w / 2 + player.facing * 20,
+            player.y + player.h / 2,
+            wDef.spark,
+            6,
+            4.2,
+            baseAngle
+        );
 
         const swordBox = {
-            x: player.facing === 1 ? player.x + player.w - 4 : player.x - 44,
-            y: player.y - 4,
-            w: 48,
-            h: player.h + 8
+            x: player.facing === 1 ? player.x + player.w - 4 : player.x - wDef.range + 4,
+            y: player.y - 8,
+            w: wDef.range,
+            h: player.h + 16
         };
 
         let hitAny = false;
         enemies.forEach(en => {
             if (en.hp > 0 && rectIntersect(swordBox, en)) {
                 hitAny = true;
-                en.hp--;
-                en.hitTimer = 10;
-                en.x += player.facing * (en.type === 'boss' ? 8 : 20);
-                sound.playHitEnemy();
-                screenShake = en.type === 'boss' ? 7 : 4;
-                spawnParticles(en.x + en.w / 2, en.y + en.h / 2, '#ff595e', 12, 4);
+                en.hp -= wDef.damage;
+                en.hitTimer = 11;
+
+                // Arc knockback push
+                const kb = en.type === 'boss' ? wDef.knockback * 0.35 : wDef.knockback;
+                en.x += player.facing * kb;
+                if (en.type !== 'boss') {
+                    en.x = Math.max(en.minX, Math.min(en.maxX - en.w, en.x));
+                }
+
+                sound.playHitEnemy(wDef.damage >= 3 || en.type === 'boss');
+                screenShake = en.type === 'boss' ? 8 : Math.min(7, 3 + wDef.damage);
+                hitStopFrames = en.type === 'boss' || wDef.damage >= 3 ? 3 : 2;
+
+                const sparkAngle = player.facing === 1 ? 0 : Math.PI;
+                spawnParticles(en.x + en.w / 2, en.y + en.h / 2, wDef.color, 14, 5.2, sparkAngle);
+                spawnParticles(en.x + en.w / 2, en.y + en.h / 2, '#ffffff', 6, 6.2, sparkAngle);
 
                 if (en.hp <= 0) {
-                    const pts = en.type === 'boss' ? 1000 : (en.type === 'skeleton' ? 200 : 100);
-                    score += pts;
-                    spawnFloatingText(en.x, en.y, `+${pts}`, '#ffd166');
-                    spawnParticles(en.x + en.w / 2, en.y + en.h / 2, '#ffd166', 20, 5);
+                    score += en.pts;
+                    spawnFloatingText(en.x, en.y - 6, `+${en.pts}`, '#ffd166');
+                    spawnParticles(en.x + en.w / 2, en.y + en.h / 2, wDef.glow, 22, 5.5);
+
+                    if (en.dropWeapon) {
+                        spawnWeaponPickup(en.x + en.w / 2, en.y + en.h / 2, en.dropWeapon);
+                    }
                 } else {
-                    spawnFloatingText(en.x + en.w / 2, en.y - 6, "-1", "#ffccd5");
+                    spawnFloatingText(en.x + en.w / 2, en.y - 8, `-${wDef.damage}`, wDef.color);
                 }
             }
         });
 
         if (hitAny) {
-            triggerHaptic(22);
+            triggerHaptic(24);
         }
     }
 }
@@ -1443,24 +2167,31 @@ function hurtPlayer(damage = 1) {
     if (player.invulnTimer > 0) return;
     player.hp -= damage;
     player.invulnTimer = 65;
-    player.vy = -6;
+    player.vy = -6.2;
     screenShake = 9;
+    hitStopFrames = 3;
     sound.playPlayerHurt();
     triggerHaptic(45);
-    spawnParticles(player.x + player.w / 2, player.y + player.h / 2, '#e63946', 14, 4);
+    spawnParticles(player.x + player.w / 2, player.y + player.h / 2, '#e63946', 14, 4.2);
 
     if (player.hp <= 0) {
         player.hp = 0;
         gameState = 'GAMEOVER';
         sound.stopBgm();
         sound.playGameOver();
-        document.getElementById('gameOverStats').textContent = `Điểm số: ${score} | Xu thu thập: ${coins}`;
+        document.getElementById('gameOverStats').textContent = t('statsGameOver', { s: score, c: coins });
         document.getElementById('gameOverScreen').classList.remove('hidden');
     }
 }
 
 function update() {
     if (gameState !== 'PLAYING') return;
+
+    if (hitStopFrames > 0) {
+        hitStopFrames--;
+        if (screenShake > 0) screenShake--;
+        return;
+    }
 
     if (levelBannerTimer > 0) levelBannerTimer--;
     if (screenShake > 0) screenShake--;
@@ -1500,8 +2231,12 @@ function update() {
         }
     }
 
-    player.vy += 0.52;
-    if (player.vy > 13) player.vy = 13;
+    const gravity = keys.down && !player.grounded ? 1.05 : 0.52;
+    player.vy += gravity;
+    if (keys.down && !player.grounded && player.vy < 7.5) {
+        player.vy = 7.5;
+    }
+    if (player.vy > 13.5) player.vy = 13.5;
     player.y += player.vy;
     player.grounded = false;
 
@@ -1547,9 +2282,9 @@ function update() {
     enemies.forEach(en => {
         if (en.hp <= 0) return;
         if (en.hitTimer > 0) en.hitTimer--;
-        en.anim += 0.12;
+        en.anim += 0.13;
 
-        if (en.type === 'slime' || en.type === 'skeleton') {
+        if (en.type === 'slime' || en.type === 'skeleton' || en.type === 'bot' || en.type === 'dreadbot') {
             en.x += en.vx;
             if (en.x < en.minX || en.x + en.w > en.maxX) en.vx *= -1;
         } else if (en.type === 'bat') {
@@ -1558,16 +2293,16 @@ function update() {
             en.y = en.baseY + Math.sin(en.anim) * 18;
         } else if (en.type === 'boss') {
             const dist = (player.x + player.w / 2) - (en.x + en.w / 2);
-            if (Math.abs(dist) < 550) {
-                en.vx = dist > 0 ? 2.1 : -2.1;
+            if (Math.abs(dist) < 620) {
+                en.vx = dist > 0 ? 2.3 : -2.3;
                 en.x += en.vx;
                 if (en.x < en.minX) en.x = en.minX;
                 if (en.x + en.w > en.maxX) en.x = en.maxX - en.w;
 
                 en.attackCd--;
                 if (en.attackCd <= 0 && en.vy === 0) {
-                    en.vy = -10.5;
-                    en.attackCd = 110;
+                    en.vy = -10.8;
+                    en.attackCd = 100;
                 }
             }
             en.vy += 0.48;
@@ -1580,7 +2315,7 @@ function update() {
         }
 
         if (rectIntersect(player, en)) {
-            hurtPlayer(en.type === 'boss' ? 2 : 1);
+            hurtPlayer(en.type === 'boss' || en.type === 'dreadbot' ? 2 : 1);
         }
     });
 
@@ -1601,26 +2336,68 @@ function update() {
                 sound.playHeal();
                 triggerHaptic(20);
                 spawnParticles(it.x + 12, it.y + 12, '#ff4d6d', 12, 3);
-                spawnFloatingText(it.x, it.y, "+2 TIM", "#ff758f");
+                spawnFloatingText(it.x, it.y, t('healText'), "#ff758f");
             }
         }
     });
+
+    weaponPickups.forEach(wp => {
+        if (wp.collected) return;
+        wp.bob += 0.1;
+        wp.vy += 0.35;
+        wp.y += wp.vy;
+        if (wp.y > 346) {
+            wp.y = 346;
+            wp.vy = 0;
+        }
+        if (rectIntersect(player, wp)) {
+            wp.collected = true;
+            score += 350;
+            sound.playHeal();
+            triggerHaptic(28);
+            const wDef = WEAPONS[wp.weaponId];
+            spawnParticles(wp.x + 15, wp.y + 15, wDef ? wDef.glow : '#ffd166', 18, 4.5);
+
+            if (!unlockedWeapons.includes(wp.weaponId)) {
+                unlockedWeapons.push(wp.weaponId);
+                equippedWeaponId = wp.weaponId;
+                renderWeaponDock();
+                showToast(t('weaponEquipped', { w: getWeaponName(wp.weaponId) }));
+            } else {
+                equippedWeaponId = wp.weaponId;
+                renderWeaponDock();
+                showToast(t('weaponAlready', { w: getWeaponName(wp.weaponId) }));
+            }
+        }
+    });
+
+    for (let i = slashEffects.length - 1; i >= 0; i--) {
+        slashEffects[i].life--;
+        if (slashEffects[i].life <= 0) slashEffects.splice(i, 1);
+    }
 
     const portal = currentLevelData.portal;
     const bossAlive = enemies.some(e => e.type === 'boss' && e.hp > 0);
     const portalBox = { x: portal.x, y: portal.y, w: 48, h: 84 };
 
-    if (!bossAlive && rectIntersect(player, portalBox)) {
-        sound.playLevelClear();
-        triggerHaptic(35);
-        score += 300;
-        if (currentLevelIdx + 1 < LEVELS.length) {
-            loadLevel(currentLevelIdx + 1, true);
+    if (rectIntersect(player, portalBox)) {
+        if (bossAlive) {
+            if (levelBannerTimer <= 0) {
+                showToast(t('portalLocked'));
+                levelBannerTimer = 60;
+            }
         } else {
-            gameState = 'VICTORY';
-            sound.stopBgm();
-            document.getElementById('victoryStats').textContent = `Tổng điểm: ${score} | Tổng xu: ${coins}`;
-            document.getElementById('victoryScreen').classList.remove('hidden');
+            sound.playLevelClear();
+            triggerHaptic(35);
+            score += 300;
+            if (currentLevelIdx + 1 < LEVELS.length) {
+                loadLevel(currentLevelIdx + 1, true);
+            } else {
+                gameState = 'VICTORY';
+                sound.stopBgm();
+                document.getElementById('victoryStats').textContent = t('statsVictory', { s: score, c: coins });
+                document.getElementById('victoryScreen').classList.remove('hidden');
+            }
         }
     }
 
@@ -1647,7 +2424,7 @@ function update() {
 
 /**
  * ============================================================================
- * 6. HỆ THỐNG ĐỒ HỌA & VẼ KHUNG HÌNH (RENDER LOOP)
+ * 6. RENDERING ENGINE & REALISTIC CRESCENT ARC SLASH EFFECTS
  * ============================================================================
  */
 function drawParallaxBackground(lvl) {
@@ -1657,7 +2434,7 @@ function drawParallaxBackground(lvl) {
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, GAME_W, GAME_H);
 
-    ctx.fillStyle = '#fff3b0';
+    ctx.fillStyle = currentTheme === 'light' ? '#fff8d6' : '#fff3b0';
     ctx.beginPath();
     ctx.arc(650 - cameraX * 0.03, 85, 34, 0, Math.PI * 2);
     ctx.fill();
@@ -1748,60 +2525,104 @@ function drawPortal(portal, locked) {
     }
 }
 
-function drawHUD() {
-    ctx.fillStyle = 'rgba(15, 12, 22, 0.72)';
-    ctx.fillRect(10, 10, GAME_W - 20, 38);
-    ctx.strokeStyle = '#4a435e';
-    ctx.lineWidth = 2;
-    ctx.strokeRect(10, 10, GAME_W - 20, 38);
+function drawCrescentSlash(sl) {
+    const progress = 1 - sl.life / sl.maxLife;
+    const alpha = Math.max(0, sl.life / sl.maxLife);
+    const sx = Math.floor(sl.x - cameraX);
+    const sy = Math.floor(sl.y);
 
-    const heartFull = getSpriteCanvas('heart', 2.5);
-    const heartEmpty = getSpriteCanvas('heart_empty', 2.5);
+    ctx.save();
+    ctx.translate(sx, sy);
+    if (sl.facing === -1) ctx.scale(-1, 1);
+
+    const startAngle = -1.15 + progress * 0.35;
+    const endAngle = 1.05 - progress * 0.2;
+    const outerR = sl.radius + progress * 8;
+    const innerR = Math.max(6, outerR - (14 - progress * 8));
+
+    // Outer glow crescent
+    ctx.globalAlpha = alpha * 0.72;
+    ctx.fillStyle = sl.glow;
+    ctx.beginPath();
+    ctx.arc(0, 0, outerR + 3, startAngle, endAngle, false);
+    ctx.arc(0, 0, innerR - 3, endAngle, startAngle, true);
+    ctx.closePath();
+    ctx.fill();
+
+    // Main weapon arc blade
+    ctx.globalAlpha = alpha * 0.95;
+    ctx.fillStyle = sl.color;
+    ctx.beginPath();
+    ctx.arc(0, 0, outerR, startAngle + 0.06, endAngle - 0.04, false);
+    ctx.arc(0, 0, innerR, endAngle - 0.04, startAngle + 0.06, true);
+    ctx.closePath();
+    ctx.fill();
+
+    // Crisp white leading edge highlight
+    ctx.globalAlpha = alpha;
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.arc(0, 0, outerR - 1, startAngle + 0.1, endAngle - 0.08, false);
+    ctx.stroke();
+
+    ctx.restore();
+}
+
+function drawHUD() {
+    ctx.fillStyle = 'rgba(18, 15, 28, 0.72)';
+    ctx.fillRect(10, 10, GAME_W - 20, 36);
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(10, 10, GAME_W - 20, 36);
+
+    const heartFull = getSpriteCanvas('heart', 2.4);
+    const heartEmpty = getSpriteCanvas('heart_empty', 2.4);
     for (let i = 0; i < player.maxHp; i++) {
         const sp = i < player.hp ? heartFull : heartEmpty;
-        ctx.drawImage(sp, 22 + i * 26, 19);
+        ctx.drawImage(sp, 20 + i * 25, 18);
     }
 
     ctx.fillStyle = '#f4f1de';
-    ctx.font = '11px "Press Start 2P", monospace';
+    ctx.font = '10px "Press Start 2P", monospace';
     ctx.textAlign = 'center';
-    ctx.fillText(currentLevelData.name, GAME_W / 2 - 20, 34);
+    ctx.fillText(getStageName(currentLevelIdx), GAME_W / 2 - 20, 32);
 
     ctx.textAlign = 'right';
     ctx.fillStyle = '#ffd166';
-    ctx.fillText(`XU:${coins} ĐIỂM:${score}`, GAME_W - 140, 34);
+    ctx.fillText(`${t('coins')}:${coins} ${t('score')}:${score}`, GAME_W - 22, 32);
     ctx.textAlign = 'left';
 
     const boss = enemies.find(e => e.type === 'boss' && e.hp > 0);
-    if (boss && Math.abs(player.x - boss.x) < 650) {
+    if (boss && Math.abs(player.x - boss.x) < 680) {
         const bw = 340;
         const bx = (GAME_W - bw) / 2;
-        const by = 60;
-        ctx.fillStyle = 'rgba(0,0,0,0.75)';
-        ctx.fillRect(bx - 4, by - 4, bw + 8, 22);
+        const by = 56;
+        ctx.fillStyle = 'rgba(15, 12, 22, 0.78)';
+        ctx.fillRect(bx - 3, by - 3, bw + 6, 20);
         ctx.fillStyle = '#590d22';
         ctx.fillRect(bx, by, bw, 14);
         ctx.fillStyle = '#ff4d6d';
-        ctx.fillRect(bx, by, bw * (boss.hp / boss.maxHp), 14);
+        ctx.fillRect(bx, by, bw * Math.max(0, boss.hp / boss.maxHp), 14);
 
         ctx.fillStyle = '#fff';
-        ctx.font = '9px "Press Start 2P", monospace';
+        ctx.font = '8.5px "Press Start 2P", monospace';
         ctx.textAlign = 'center';
-        ctx.fillText("CHÚA TỂ HẮC ÁM", GAME_W / 2, by + 11);
+        ctx.fillText(t('bossName'), GAME_W / 2, by + 10.5);
         ctx.textAlign = 'left';
     }
 
     if (levelBannerTimer > 0) {
-        ctx.fillStyle = 'rgba(15, 12, 22, 0.85)';
-        ctx.fillRect(GAME_W / 2 - 220, GAME_H / 2 - 36, 440, 64);
+        ctx.fillStyle = 'rgba(18, 15, 28, 0.84)';
+        ctx.fillRect(GAME_W / 2 - 230, GAME_H / 2 - 34, 460, 58);
         ctx.strokeStyle = '#f5b041';
-        ctx.lineWidth = 3;
-        ctx.strokeRect(GAME_W / 2 - 220, GAME_H / 2 - 36, 440, 64);
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(GAME_W / 2 - 230, GAME_H / 2 - 34, 460, 58);
 
         ctx.fillStyle = '#f5b041';
-        ctx.font = '15px "Press Start 2P", monospace';
+        ctx.font = '13px "Press Start 2P", monospace';
         ctx.textAlign = 'center';
-        ctx.fillText(currentLevelData.name, GAME_W / 2, GAME_H / 2 + 2);
+        ctx.fillText(getStageName(currentLevelIdx), GAME_W / 2, GAME_H / 2 + 2);
         ctx.textAlign = 'left';
     }
 }
@@ -1834,6 +2655,25 @@ function render() {
         if (sp) ctx.drawImage(sp, sx, sy);
     });
 
+    // Dropped Weapons in World
+    weaponPickups.forEach(wp => {
+        if (wp.collected) return;
+        const wDef = WEAPONS[wp.weaponId];
+        const sx = Math.floor(wp.x - cameraX);
+        const sy = Math.floor(wp.y + Math.sin(wp.bob) * 5);
+        ctx.save();
+        ctx.fillStyle = wDef ? wDef.glow : '#ffd166';
+        ctx.globalAlpha = 0.28 + Math.sin(wp.bob * 1.5) * 0.12;
+        ctx.beginPath();
+        ctx.arc(sx + 15, sy + 15, 20, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        const sp = getSpriteCanvas(wDef ? wDef.sprite : 'sword_iron', 3.2);
+        if (sp) ctx.drawImage(sp, sx, sy);
+    });
+
+    // Enemies, Bots & Bosses
     enemies.forEach(en => {
         if (en.hp <= 0) return;
         const sx = Math.floor(en.x - cameraX);
@@ -1854,6 +2694,12 @@ function render() {
             spName = Math.floor(en.anim * 1.8) % 2 === 0 ? 'bat1' : 'bat2';
         } else if (en.type === 'skeleton') {
             spName = 'skeleton1';
+        } else if (en.type === 'bot') {
+            spName = Math.floor(en.anim) % 2 === 0 ? 'bot1' : 'bot2';
+            sc = 3.2;
+        } else if (en.type === 'dreadbot') {
+            spName = Math.floor(en.anim) % 2 === 0 ? 'bot1' : 'bot2';
+            sc = 4.2;
         } else if (en.type === 'boss') {
             spName = 'boss';
             sc = 4;
@@ -1862,10 +2708,21 @@ function render() {
         const sp = getSpriteCanvas(spName, sc, flip);
         if (sp) ctx.drawImage(sp, sx, sy);
         ctx.filter = 'none';
+
+        // Mini HP bar above mini-bots / damaged enemies
+        if (en.hp < en.maxHp && en.type !== 'boss') {
+            const barW = Math.max(24, en.w);
+            ctx.fillStyle = 'rgba(0,0,0,0.65)';
+            ctx.fillRect(sx, sy - 9, barW, 5);
+            ctx.fillStyle = en.isMiniBoss ? '#ffbe0b' : '#ff4d6d';
+            ctx.fillRect(sx, sy - 9, barW * Math.max(0, en.hp / en.maxHp), 5);
+        }
     });
 
+    // Player Knight & Equipped Weapon Visual
     const px = Math.floor(player.x - cameraX);
     const py = Math.floor(player.y);
+    const wDef = WEAPONS[equippedWeaponId] || WEAPONS.iron_sword;
 
     if (player.invulnTimer === 0 || Math.floor(player.invulnTimer / 4) % 2 === 0) {
         let knightSpriteName = 'knight_idle';
@@ -1877,27 +2734,27 @@ function render() {
         const kSprite = getSpriteCanvas(knightSpriteName, 3, player.facing === -1);
         if (kSprite) ctx.drawImage(kSprite, px - 3, py);
 
-        if (player.attackTimer > 0) {
-            const slashX = player.facing === 1 ? px + player.w : px - 42;
-            ctx.fillStyle = '#edf2f4';
-            ctx.fillRect(slashX, py + 12, 42, 6);
-            ctx.fillStyle = '#90e0ef';
-            ctx.fillRect(slashX + (player.facing === 1 ? 6 : 0), py + 6, 34, 18);
-        } else {
-            const swordX = player.facing === 1 ? px + player.w - 2 : px - 8;
-            ctx.fillStyle = '#adb5bd';
-            ctx.fillRect(swordX, py + 14, 10, 4);
-            ctx.fillStyle = '#ffd166';
-            ctx.fillRect(swordX + (player.facing === 1 ? 0 : 6), py + 12, 4, 8);
+        // Equipped weapon sprite held in hand
+        const wSprite = getSpriteCanvas(wDef.sprite, 2.4, player.facing === -1);
+        if (wSprite) {
+            const swingOffset = player.attackTimer > 0 ? player.facing * 10 : 0;
+            const wx = player.facing === 1 ? px + player.w - 6 + swingOffset : px - 14 + swingOffset;
+            const wy = player.attackTimer > 0 ? py + 4 : py + 10;
+            ctx.drawImage(wSprite, wx, wy);
         }
     }
 
+    // Crescent Slash Arcs
+    slashEffects.forEach(sl => drawCrescentSlash(sl));
+
+    // Sparks & Particles
     particles.forEach(pt => {
         ctx.fillStyle = pt.color;
         ctx.fillRect(Math.floor(pt.x - cameraX), Math.floor(pt.y), pt.size, pt.size);
     });
 
-    ctx.font = '10px "Press Start 2P", monospace';
+    // Floating Damage / Loot Texts
+    ctx.font = '9.5px "Press Start 2P", monospace';
     floatingTexts.forEach(ft => {
         ctx.fillStyle = '#000';
         ctx.fillText(ft.text, Math.floor(ft.x - cameraX) + 1, Math.floor(ft.y) + 1);
@@ -1920,70 +2777,161 @@ function gameLoop() {
 
 /**
  * ============================================================================
- * 7. HỆ THỐNG ĐIỀU KHIỂN CẢM ỨNG ĐA ĐIỂM (MULTI-TOUCH) & BÀN PHÍM
+ * 7. MULTI-TOUCH VIRTUAL GAMEPAD & KEYBOARD CONTROLS
  * ============================================================================
  */
-window.addEventListener('keydown', (e) => {
-    const code = e.code;
-    if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Space'].includes(code)) {
-        e.preventDefault();
+function normalizeKeyInput(e) {
+    const code = e.code || '';
+    const key = (e.key || '').toLowerCase();
+    return { code, key };
+}
+
+function handleKeyDown(e) {
+    const { code, key } = normalizeKeyInput(e);
+
+    // If user is interacting with a dropdown/input element, let normal selection work unless pressing Escape
+    const activeTag = document.activeElement ? document.activeElement.tagName : '';
+    if (activeTag === 'SELECT' || activeTag === 'INPUT' || activeTag === 'TEXTAREA') {
+        if (code === 'Escape' || key === 'escape') {
+            document.activeElement.blur();
+        } else {
+            return;
+        }
     }
 
-    if (code === 'ArrowLeft' || code === 'KeyA') keys.left = true;
-    if (code === 'ArrowRight' || code === 'KeyD') keys.right = true;
+    // Blur focused buttons on gameplay keys so Space/Enter never re-trigger a focused button
+    const isMoveOrAction =
+        code === 'ArrowLeft' || code === 'KeyA' || key === 'a' || key === 'arrowleft' ||
+        code === 'ArrowRight' || code === 'KeyD' || key === 'd' || key === 'arrowright' ||
+        code === 'ArrowUp' || code === 'KeyW' || key === 'w' || key === 'arrowup' ||
+        code === 'ArrowDown' || code === 'KeyS' || key === 's' || key === 'arrowdown' ||
+        code === 'Space' || key === ' ' ||
+        code === 'KeyJ' || key === 'j' ||
+        code === 'KeyZ' || key === 'z';
 
-    if ((code === 'ArrowUp' || code === 'KeyW' || code === 'Space') && !keys.jumpPressed) {
+    if (isMoveOrAction) {
+        e.preventDefault();
+        if (document.activeElement && document.activeElement.tagName === 'BUTTON') {
+            document.activeElement.blur();
+        }
+    }
+
+    if (code === 'ArrowLeft' || code === 'KeyA' || key === 'a' || key === 'arrowleft') {
+        keys.left = true;
+    }
+    if (code === 'ArrowRight' || code === 'KeyD' || key === 'd' || key === 'arrowright') {
+        keys.right = true;
+    }
+    if (code === 'ArrowDown' || code === 'KeyS' || key === 's' || key === 'arrowdown') {
+        keys.down = true;
+    }
+
+    if ((code === 'ArrowUp' || code === 'KeyW' || code === 'Space' || key === 'w' || key === 'arrowup' || key === ' ') && !keys.jumpPressed) {
         keys.jumpPressed = true;
         triggerJump();
     }
 
-    if ((code === 'KeyJ' || code === 'KeyZ') && !keys.attackPressed) {
+    if ((code === 'KeyJ' || code === 'KeyZ' || key === 'j' || key === 'z') && !keys.attackPressed) {
         keys.attackPressed = true;
         triggerAttack();
     }
 
-    if (code === 'Escape' || code === 'KeyP') {
+    if (code === 'KeyQ' || code === 'KeyX' || code === 'KeyK' || key === 'q' || key === 'x' || key === 'k') {
+        cycleWeapon();
+    }
+
+    const digitMatch = (code.match(/^Digit([1-5])$/) || key.match(/^([1-5])$/));
+    if (digitMatch) {
+        const wIdx = parseInt(digitMatch[1], 10) - 1;
+        if (unlockedWeapons[wIdx]) {
+            equipWeapon(unlockedWeapons[wIdx]);
+        }
+    }
+
+    if (code === 'Escape' || code === 'KeyP' || key === 'escape' || key === 'p') {
         togglePause();
     }
+}
+
+function handleKeyUp(e) {
+    const { code, key } = normalizeKeyInput(e);
+    if (code === 'ArrowLeft' || code === 'KeyA' || key === 'a' || key === 'arrowleft') {
+        keys.left = false;
+    }
+    if (code === 'ArrowRight' || code === 'KeyD' || key === 'd' || key === 'arrowright') {
+        keys.right = false;
+    }
+    if (code === 'ArrowDown' || code === 'KeyS' || key === 's' || key === 'arrowdown') {
+        keys.down = false;
+    }
+    if (code === 'ArrowUp' || code === 'KeyW' || code === 'Space' || key === 'w' || key === 'arrowup' || key === ' ') {
+        keys.jumpPressed = false;
+    }
+    if (code === 'KeyJ' || code === 'KeyZ' || key === 'j' || key === 'z') {
+        keys.attackPressed = false;
+    }
+}
+
+// Left-click / pointer down on game canvas to slash while playing
+canvas.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0 && e.pointerType === 'mouse') return;
+    if (gameState !== 'PLAYING') return;
+    if (document.activeElement && typeof document.activeElement.blur === 'function') {
+        document.activeElement.blur();
+    }
+    keys.attackPressed = true;
+    triggerAttack();
 });
 
-window.addEventListener('keyup', (e) => {
-    const code = e.code;
-    if (code === 'ArrowLeft' || code === 'KeyA') keys.left = false;
-    if (code === 'ArrowRight' || code === 'KeyD') keys.right = false;
-    if (code === 'ArrowUp' || code === 'KeyW' || code === 'Space') keys.jumpPressed = false;
-    if (code === 'KeyJ' || code === 'KeyZ') keys.attackPressed = false;
-});
-
-canvas.addEventListener('mousedown', (e) => {
-    if (e.button === 0 && gameState === 'PLAYING') {
-        triggerAttack();
+window.addEventListener('pointerup', (e) => {
+    if (e.button === 0 || e.pointerType !== 'mouse') {
+        keys.attackPressed = false;
     }
 });
 
-// --- XỬ LÝ CẢM ỨNG ĐA ĐIỂM CHÍNH XÁC THEO IDENTIFIER ---
+function clearAllHeldKeys() {
+    keys.left = false;
+    keys.right = false;
+    keys.down = false;
+    keys.jumpPressed = false;
+    keys.attackPressed = false;
+}
+
+document.addEventListener('keydown', handleKeyDown, { capture: true });
+window.addEventListener('keydown', handleKeyDown);
+document.addEventListener('keyup', handleKeyUp, { capture: true });
+window.addEventListener('keyup', handleKeyUp);
+window.addEventListener('blur', clearAllHeldKeys);
+
+// Multi-touch D-Pad sliding & action button handlers
 const dpadZone = document.getElementById('dpadZone');
 const btnLeft = document.getElementById('touchLeft');
 const btnRight = document.getElementById('touchRight');
 const btnJump = document.getElementById('touchJump');
 const btnAttack = document.getElementById('touchAttack');
 
-// Theo dõi ngón tay đang điều khiển D-Pad (hỗ trợ trượt mượt từ trái sang phải mà không cần nhấc tay)
 let dpadTouchId = null;
 
-function evaluateDpadDirection(clientX) {
-    const rect = dpadZone.getBoundingClientRect();
-    const midX = rect.left + rect.width / 2;
-    if (clientX < midX) {
+function updateDpadFromClientX(clientX) {
+    const leftRect = btnLeft.getBoundingClientRect();
+    const rightRect = btnRight.getBoundingClientRect();
+    const midX = (leftRect.right + rightRect.left) / 2;
+
+    if (clientX < midX - 8) {
         keys.left = true;
         keys.right = false;
         btnLeft.classList.add('active');
         btnRight.classList.remove('active');
+    } else if (clientX > midX + 8) {
+        keys.right = true;
+        keys.left = false;
+        btnRight.classList.add('active');
+        btnLeft.classList.remove('active');
     } else {
         keys.left = false;
-        keys.right = true;
+        keys.right = false;
         btnLeft.classList.remove('active');
-        btnRight.classList.add('active');
+        btnRight.classList.remove('active');
     }
 }
 
@@ -1998,18 +2946,19 @@ function resetDpad() {
 dpadZone.addEventListener('touchstart', (e) => {
     e.preventDefault();
     if (dpadTouchId === null && e.changedTouches.length > 0) {
-        const t = e.changedTouches[0];
-        dpadTouchId = t.identifier;
-        evaluateDpadDirection(t.clientX);
+        const touch = e.changedTouches[0];
+        dpadTouchId = touch.identifier;
+        updateDpadFromClientX(touch.clientX);
     }
 }, { passive: false });
 
 dpadZone.addEventListener('touchmove', (e) => {
     e.preventDefault();
+    if (dpadTouchId === null) return;
     for (let i = 0; i < e.changedTouches.length; i++) {
-        const t = e.changedTouches[i];
-        if (t.identifier === dpadTouchId) {
-            evaluateDpadDirection(t.clientX);
+        const touch = e.changedTouches[i];
+        if (touch.identifier === dpadTouchId) {
+            updateDpadFromClientX(touch.clientX);
             break;
         }
     }
@@ -2027,7 +2976,6 @@ const handleDpadEnd = (e) => {
 dpadZone.addEventListener('touchend', handleDpadEnd, { passive: false });
 dpadZone.addEventListener('touchcancel', handleDpadEnd, { passive: false });
 
-// Hỗ trợ thêm thao tác chuột trên máy tính cho nút Trái/Phải
 function bindMouseFallback(el, onDown, onUp) {
     el.addEventListener('mousedown', (e) => {
         e.preventDefault();
@@ -2046,7 +2994,6 @@ function bindMouseFallback(el, onDown, onUp) {
 bindMouseFallback(btnLeft, () => { keys.left = true; }, () => { keys.left = false; });
 bindMouseFallback(btnRight, () => { keys.right = true; }, () => { keys.right = false; });
 
-// Nút hành động đa điểm độc lập (có thể bấm đồng thời với D-Pad và bấm cùng lúc cả Jump + Attack)
 function bindMultiTouchActionBtn(el, onTrigger) {
     const activeTouchIds = new Set();
 
@@ -2085,13 +3032,12 @@ function bindMultiTouchActionBtn(el, onTrigger) {
 bindMultiTouchActionBtn(btnJump, triggerJump);
 bindMultiTouchActionBtn(btnAttack, triggerAttack);
 
-// Chặn thao tác vuốt mặc định trên toàn trang để chống pull-to-refresh / pinch-zoom
 document.addEventListener('gesturestart', (e) => e.preventDefault());
 document.addEventListener('gesturechange', (e) => e.preventDefault());
 
 /**
  * ============================================================================
- * 8. ĐIỀU HƯỚNG UI, TOÀN MÀN HÌNH (FULLSCREEN API) & KHỞI CHẠY
+ * 8. UI NAVIGATION, THEME TOGGLE, LANGUAGE SWITCHER & FULLSCREEN
  * ============================================================================
  */
 function hideAllOverlays() {
@@ -2103,7 +3049,11 @@ function hideAllOverlays() {
 
 function startNewGame() {
     hideAllOverlays();
-    loadLevel(0, false);
+    unlockedWeapons = ['iron_sword'];
+    equippedWeaponId = 'iron_sword';
+    renderWeaponDock();
+    document.getElementById('weaponDock').classList.remove('hidden');
+    loadLevel(selectedStartLevelIdx, false);
     gameState = 'PLAYING';
     sound.startBgm();
 }
@@ -2120,11 +3070,21 @@ function togglePause() {
     }
 }
 
-// Chế độ Toàn màn hình (Fullscreen API + tự động khóa xoay ngang nếu trình duyệt hỗ trợ)
+document.getElementById('langSelect').addEventListener('change', (e) => {
+    currentLang = e.target.value;
+    applyTranslations();
+});
+
+document.getElementById('btnTheme').addEventListener('click', () => {
+    currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', currentTheme);
+    applyTranslations();
+});
+
 const btnFullscreen = document.getElementById('btnFullscreen');
 function updateFullscreenLabel() {
     const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
-    btnFullscreen.textContent = isFs ? '✕ THOÁT' : '⛶ FULL';
+    btnFullscreen.textContent = isFs ? t('fullExit') : t('fullEnter');
 }
 
 btnFullscreen.addEventListener('click', async () => {
@@ -2132,38 +3092,32 @@ btnFullscreen.addEventListener('click', async () => {
     const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
     try {
         if (!isFs) {
-            if (docEl.requestFullscreen) {
-                await docEl.requestFullscreen();
-            } else if (docEl.webkitRequestFullscreen) {
-                await docEl.webkitRequestFullscreen();
-            }
+            if (docEl.requestFullscreen) await docEl.requestFullscreen();
+            else if (docEl.webkitRequestFullscreen) await docEl.webkitRequestFullscreen();
             if (screen.orientation && screen.orientation.lock) {
                 screen.orientation.lock('landscape').catch(() => {});
             }
         } else {
-            if (document.exitFullscreen) {
-                await document.exitFullscreen();
-            } else if (document.webkitExitFullscreen) {
-                await document.webkitExitFullscreen();
-            }
+            if (document.exitFullscreen) await document.exitFullscreen();
+            else if (document.webkitExitFullscreen) await document.webkitExitFullscreen();
         }
-    } catch (err) {
-        // Bỏ qua nếu thiết bị iOS Safari hạn chế Fullscreen API
-    }
+    } catch (err) {}
     updateFullscreenLabel();
 });
 
 document.addEventListener('fullscreenchange', updateFullscreenLabel);
 document.addEventListener('webkitfullscreenchange', updateFullscreenLabel);
 
-// Ẩn banner gợi ý xoay ngang khi người dùng bấm "ĐÃ HIỂU"
 document.getElementById('btnDismissRotate').addEventListener('click', () => {
     document.getElementById('rotateHint').classList.add('dismissed');
 });
 
 document.getElementById('btnStart').addEventListener('click', startNewGame);
 document.getElementById('btnPlayAgain').addEventListener('click', startNewGame);
-document.getElementById('btnRestartFull').addEventListener('click', startNewGame);
+document.getElementById('btnRestartFull').addEventListener('click', () => {
+    selectedStartLevelIdx = 0;
+    startNewGame();
+});
 document.getElementById('btnRestartFromPause').addEventListener('click', startNewGame);
 
 document.getElementById('btnRetryLevel').addEventListener('click', () => {
@@ -2181,11 +3135,12 @@ document.getElementById('btnResume').addEventListener('click', togglePause);
 
 const btnAudio = document.getElementById('btnAudio');
 btnAudio.addEventListener('click', () => {
-    const isOn = sound.toggle();
-    btnAudio.textContent = isOn ? '🔊 ÂM' : '🔇 TẮT';
+    sound.toggle();
+    applyTranslations();
 });
 
 window.onload = function () {
+    applyTranslations();
     loadLevel(0, false);
     gameLoop();
 };
